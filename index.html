@@ -1,0 +1,4511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Từ Vựng Qua Bài Đọc · Vocabulary in Context</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. BIẾN MÀU & THIẾT LẬP CƠ BẢN (KẾ THỪA PHONG CÁCH BẢNG HỌC Ý TƯỞNG)
+       ========================================================================== */
+    :root {
+      --primary-dark: #c2410c;
+      --primary-hover: #9a3412;
+      --primary: #ea580c;
+      --primary-light: #fff7ed;
+      --primary-border: #fdba74;
+
+      --accent-purple: #5850ec;
+      --accent-purple-bg: #eef2ff;
+      --accent-purple-border: #c7d2fe;
+
+      --bg-page: #f9fafb;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+
+      --green-dark: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #86efac;
+
+      --red-dark: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+
+      --header-h: 72px;
+      --subnav-h: 54px;
+      --footer-h: 54px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    /* ==========================================================================
+       2. HEADER & THANH CHỌN BÀI ĐỌC
+       ========================================================================== */
+    .app-header {
+      height: var(--header-h);
+      flex-shrink: 0;
+      background-color: var(--primary-dark);
+      color: #ffffff;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+      z-index: 30;
+    }
+
+    .header-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .header-subtitle {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.88);
+      text-transform: uppercase;
+    }
+
+    .header-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Thanh điều hướng chọn bài đọc */
+    .passage-nav-bar {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+      z-index: 25;
+      overflow-x: auto;
+    }
+
+    .passage-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .passage-tab-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-page);
+      color: var(--text-sub);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .passage-tab-btn:hover {
+      border-color: var(--primary-border);
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .passage-tab-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .passage-tab-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: currentColor;
+      opacity: 0.75;
+    }
+
+    .passage-nav-status {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       3. BỐ CỤC HAI CỘT (30% TRÁI - 70% PHẢI) + THANH KÉO RESIZER
+       ========================================================================== */
+    .app-workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sidebar {
+      width: 30%;
+      min-width: 290px;
+      max-width: 500px;
+      background-color: var(--bg-card);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .resizer {
+      width: 6px;
+      cursor: col-resize;
+      background-color: transparent;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+      margin-left: -3px;
+      margin-right: -3px;
+      transition: background-color 0.15s ease;
+    }
+
+    .resizer:hover,
+    .resizer.is-dragging {
+      background-color: rgba(234, 88, 12, 0.25);
+    }
+
+    .resizer::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 2px;
+      height: 36px;
+      border-radius: 2px;
+      background-color: var(--border-strong);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .resizer:hover::after,
+    .resizer.is-dragging::after {
+      opacity: 1;
+      background-color: var(--primary);
+    }
+
+    .main-panel {
+      flex: 1;
+      min-width: 0;
+      overflow-y: auto;
+      padding: 24px 28px 40px;
+      background-color: var(--bg-page);
+    }
+
+    .sidebar::-webkit-scrollbar,
+    .main-panel::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .sidebar::-webkit-scrollbar-thumb,
+    .main-panel::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 999px;
+    }
+    .sidebar::-webkit-scrollbar-thumb:hover,
+    .main-panel::-webkit-scrollbar-thumb:hover {
+      background-color: #94a3b8;
+    }
+
+    /* ==========================================================================
+       4. CỘT TRÁI: ĐIỀU KHIỂN, HƯỚNG DẪN, THỐNG KÊ
+       ========================================================================== */
+    .panel-section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    /* Thanh chuyển đổi 2 chế độ học lớn */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 5px;
+      gap: 6px;
+    }
+
+    .mode-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .mode-btn:hover:not(.active) {
+      background-color: #ffffff;
+      border-color: var(--border);
+    }
+
+    .mode-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-btn.active.mode-practice {
+      background-color: var(--accent-purple);
+    }
+
+    .mode-btn-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.07);
+      color: var(--text-sub);
+    }
+
+    .mode-btn.active .mode-btn-tag {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Hướng dẫn học tập */
+    .guide-box {
+      background-color: var(--primary-light);
+      border: 1px solid #fed7aa;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+
+    .guide-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .guide-toggle svg {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .guide-box.is-open .guide-toggle svg {
+      transform: rotate(90deg);
+    }
+
+    .guide-content {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #fed7aa;
+      color: #475569;
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    .guide-box.is-open .guide-content {
+      display: block;
+    }
+
+    .guide-content ol {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .guide-flow {
+      margin-top: 8px;
+      padding: 7px 10px;
+      background-color: #ffffff;
+      border: 1px solid #fed7aa;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      line-height: 1.45;
+    }
+
+    /* Thống kê & Thông tin bài đọc */
+    .stats-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .passage-meta-box {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .passage-meta-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .passage-meta-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .passage-meta-topic {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.82rem;
+    }
+
+    .progress-label {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .progress-percent {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stat-item {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-num {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .stat-num.orange { color: var(--primary-dark); }
+    .stat-num.purple { color: var(--accent-purple); }
+    .stat-num.green { color: var(--green-dark); }
+    .stat-num.red { color: var(--red-dark); }
+
+    .stat-label {
+      font-size: 0.73rem;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    /* Danh sách từ đã tra cứu để ôn tập */
+    .looked-up-box {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .looked-up-header {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .looked-up-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .vocab-chip {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+    }
+
+    .vocab-chip.wrong-chip {
+      background-color: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-dark);
+    }
+
+    .empty-chip-text {
+      font-size: 0.77rem;
+      color: var(--text-sub);
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       5. NÚT BẤM DÙNG CHUNG
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background-color: var(--primary-light);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    .btn-purple {
+      background-color: var(--accent-purple);
+      border-color: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      background-color: #4338ca;
+      border-color: #4338ca;
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       6. CỘT PHẢI: KHU VỰC BÀI ĐỌC & LUYỆN TẬP
+       ========================================================================== */
+    .content-container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+      text-transform: uppercase;
+    }
+
+    .section-meta {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Thẻ nội dung bài đọc chính */
+    .reading-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 32px;
+    }
+
+    .reading-header {
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .reading-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary-dark);
+    }
+
+    .reading-title {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .reading-hint {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+    }
+
+    .reading-body {
+      font-size: 1.05rem;
+      line-height: 2;
+      color: var(--text-main);
+    }
+
+    .reading-body p {
+      margin-bottom: 18px;
+    }
+
+    .reading-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       7. PHẦN 1: TỪ VỰNG IN ĐẬM LẬT NGHĨA & HIGHLIGHT ĐỒNG BỘ KHI BÔI CHỌN
+       ========================================================================== */
+    #readingBodyInteractive,
+    #translationBodyInteractive {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    #readingBodyInteractive::selection,
+    #readingBodyInteractive *::selection {
+      background-color: #fef08a;
+      color: inherit;
+    }
+
+    /* Trạng thái mặc định của từ vựng in đậm cần học */
+    .vocab-default {
+      display: inline;
+      font-weight: 700;
+      color: var(--text-main);
+      background-color: transparent;
+      border: none;
+      border-bottom: 2px solid var(--primary-border);
+      border-radius: 5px;
+      padding: 1px 4px;
+      margin: 0 1px;
+      cursor: pointer;
+      user-select: text;
+      -webkit-user-select: text;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    .vocab-default:hover {
+      background-color: #fff7ed;
+      border-bottom-color: var(--primary);
+    }
+
+    .vocab-default:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Trạng thái đã lật sang nghĩa tiếng Việt (nền cam nhạt #FAEBD5, chữ cam đậm #C2410C) */
+    .vocab-flipped {
+      background-color: #faebd5;
+      color: #c2410c;
+      font-weight: 700;
+      border: none;
+      border-bottom: 2px solid #ea580c;
+      border-radius: 6px;
+      padding: 2px 6px;
+      box-shadow: none;
+    }
+
+    .vocab-flipped:hover {
+      background-color: #f7dfc0;
+      border-bottom-color: #c2410c;
+    }
+
+    /* Các đơn vị ánh xạ song ngữ toàn bài */
+    .align-unit {
+      display: inline;
+      border-radius: 4px;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .vi-target-bold {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Highlight đồng bộ khi bôi chọn văn bản (Vàng nhạt #FEF08A, giữ nguyên màu chữ) */
+    .selection-highlight {
+      background-color: #fef08a !important;
+      color: inherit !important;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    /* Thanh nút Dịch bài đọc & Thông tin giọng đọc */
+    .translation-action-bar {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-translate-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border);
+      background-color: #ffffff;
+      color: var(--primary-dark);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+
+    .btn-translate-toggle:hover {
+      background-color: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .btn-translate-toggle.is-open {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .voice-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+
+    .voice-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      flex-shrink: 0;
+    }
+
+    .voice-dot.fallback {
+      background-color: #f59e0b;
+    }
+
+    /* Khung Bản dịch tiếng Việt mở rộng / thu gọn mượt mà */
+    .translation-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition: grid-template-rows 240ms ease, opacity 200ms ease, margin-top 240ms ease;
+    }
+
+    .translation-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 16px;
+    }
+
+    .translation-collapse-inner {
+      overflow: hidden;
+    }
+
+    .translation-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 32px;
+    }
+
+    /* ==========================================================================
+       8. PHẦN 2: CHẾ ĐỘ LUYỆN TẬP ĐIỀN TỪ VỰNG
+       ========================================================================== */
+    .blank-wrapper {
+      display: inline;
+      vertical-align: baseline;
+      margin: 0;
+      padding: 0;
+    }
+
+    .blank-input {
+      display: inline-block;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.9em;
+      font-weight: 500;
+      font-style: normal;
+      text-align: center;
+      color: #000000;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 1px 6px;
+      margin: 0;
+      line-height: 1.3;
+      vertical-align: middle;
+      box-shadow: none;
+      max-width: 100%;
+      box-sizing: content-box;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .blank-input::placeholder {
+      color: #64748b;
+      font-weight: 400;
+      font-style: normal;
+      text-align: center;
+      opacity: 1;
+    }
+
+    .blank-input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: var(--accent-purple);
+      box-shadow: none;
+    }
+
+    .blank-input.is-correct {
+      background-color: var(--green-bg);
+      border-color: var(--green-dark);
+      color: var(--green-dark);
+    }
+
+    .blank-input.is-wrong {
+      background-color: var(--red-bg);
+      border-color: var(--red-dark);
+      color: var(--red-dark);
+    }
+
+    .blank-correction {
+      display: inline-block;
+      vertical-align: baseline;
+      font-size: 0.88em;
+      font-weight: 700;
+      color: var(--green-dark);
+      background-color: var(--green-bg);
+      border: 1px solid var(--green-border);
+      padding: 1px 7px;
+      margin-left: 4px;
+      border-radius: 6px;
+      line-height: 1.35;
+    }
+
+    /* Bảng kết quả sau khi nộp bài */
+    .result-banner {
+      margin-top: 24px;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .result-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .result-score-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .result-score-badge {
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background-color: var(--accent-purple-bg);
+      color: var(--accent-purple);
+      border: 1px solid var(--accent-purple-border);
+    }
+
+    .wrong-review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wrong-review-item {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red-dark);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       8B. BÀI TẬP TRẮC NGHIỆM TỪ VỰNG (VOCABULARY PRACTICE) BÊN DƯỚI BÀI ĐỌC
+       ========================================================================== */
+    .vocab-practice-card {
+      margin-top: 22px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 32px;
+    }
+
+    .vp-header {
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .vp-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vp-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .vp-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+    }
+
+    .vp-progress-pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background-color: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .vp-questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .vp-question-block {
+      padding-bottom: 18px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .vp-question-block:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .vp-q-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+
+    .vp-q-vi {
+      font-size: 0.86rem;
+      font-weight: 400;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .vp-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .vp-options-grid {
+        grid-template-columns: 1fr;
+      }
+      .vocab-practice-card {
+        padding: 20px 18px;
+      }
+    }
+
+    .vp-option-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      user-select: none;
+    }
+
+    .vp-option-label:hover:not(.is-locked) {
+      border-color: var(--primary-border);
+      background-color: #fffaf5;
+    }
+
+    .vp-option-label.is-locked {
+      cursor: default;
+    }
+
+    .vp-option-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .vp-option-radio {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .vp-option-label.is-locked .vp-option-radio {
+      cursor: default;
+    }
+
+    .vp-option-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .vp-option-vi {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      font-weight: 400;
+    }
+
+    /* Trạng thái đã chọn trước khi nộp bài */
+    .vp-option-label.is-selected {
+      background-color: #fff7ed;
+      border-color: #ea580c;
+    }
+
+    /* Trạng thái chấm đúng (chỉ áp dụng khi học viên thực sự chọn đúng đáp án) */
+    .vp-option-label.is-correct {
+      background-color: #edf7ee !important;
+      border-color: #58a35b !important;
+      color: #285b30 !important;
+    }
+
+    .vp-option-label.is-correct .vp-option-content {
+      color: #285b30;
+      font-weight: 600;
+    }
+
+    .vp-option-label.is-correct .vp-option-radio {
+      accent-color: #285b30;
+    }
+
+    /* Trạng thái chấm sai & phương án đúng khi bỏ trống */
+    .vp-option-label.is-wrong {
+      background-color: #fef2f2 !important;
+      border-color: #ef4444 !important;
+      color: #dc2626 !important;
+    }
+
+    .vp-option-label.is-wrong .vp-option-content {
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    .vp-option-label.is-wrong .vp-option-radio {
+      accent-color: #dc2626;
+    }
+
+    .vp-status-icon {
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .vp-status-icon.ok {
+      color: #285b30;
+    }
+
+    .vp-status-icon.err {
+      color: #dc2626;
+    }
+
+    .vp-unanswered-note {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #dc2626;
+    }
+
+    /* Thanh công cụ dưới mỗi câu hỏi sau khi nộp bài */
+    .vp-post-tools {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vp-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .vp-mini-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background-color: var(--primary-light);
+    }
+
+    .vp-mini-btn.active {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Khung giải thích đáp án */
+    .vp-explanation-box {
+      margin-top: 10px;
+      padding: 13px 15px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .vp-exp-other-list {
+      padding-left: 16px;
+      margin-top: 2px;
+      color: var(--text-sub);
+    }
+
+    /* Thanh nút Nộp bài / Làm lại & Kết quả */
+    .vp-actions-bar {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vp-result-box {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background-color: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vp-result-main {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .vp-result-detail {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       9. FOOTER
+       ========================================================================== */
+    .app-footer {
+      height: var(--footer-h);
+      flex-shrink: 0;
+      background-color: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 20;
+    }
+
+    .footer-info {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-info strong {
+      color: var(--text-main);
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       10. TOAST THÔNG BÁO NHẸ (KHÔNG DÙNG ALERT)
+       ========================================================================== */
+    .toast-box {
+      position: fixed;
+      bottom: 70px;
+      right: 24px;
+      background-color: #1e293b;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      max-width: 340px;
+    }
+
+    .toast-box.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE (TABLET & ĐIỆN THOẠI)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+        height: auto;
+        min-height: 100%;
+      }
+
+      .app-header {
+        height: auto;
+        padding: 14px 16px;
+        flex-wrap: wrap;
+      }
+
+      .passage-nav-bar {
+        padding: 10px 16px;
+      }
+
+      .app-workspace {
+        flex-direction: column;
+        overflow: visible;
+        min-height: auto;
+      }
+
+      .sidebar {
+        width: 100% !important;
+        max-width: none;
+        min-width: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        overflow: visible;
+        padding: 16px;
+      }
+
+      .resizer {
+        display: none;
+      }
+
+      .main-panel {
+        overflow: visible;
+        padding: 18px 16px 28px;
+      }
+
+      .reading-card {
+        padding: 20px 18px;
+      }
+
+      .translation-card {
+        padding: 20px 18px;
+      }
+
+      .reading-title {
+        font-size: 1.18rem;
+      }
+
+      .reading-body {
+        font-size: 1rem;
+        line-height: 1.95;
+      }
+
+      .app-footer {
+        height: auto;
+        padding: 12px 16px;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================== HEADER ======================== -->
+  <header class="app-header">
+    <div class="header-brand">
+      <h1 class="header-title">HỌC TỪ VỰNG QUA BÀI ĐỌC</h1>
+      <span class="header-subtitle">VOCABULARY IN CONTEXT</span>
+    </div>
+    <div class="header-badge">READING &amp; VOCABULARY PRACTICE</div>
+  </header>
+
+  <!-- ======================== THANH LỰA CHỌN BÀI ĐỌC ======================== -->
+  <nav class="passage-nav-bar" aria-label="Danh sách bài đọc">
+    <div class="passage-tabs" id="passageTabs"></div>
+    <div class="passage-nav-status" id="passageNavStatus"></div>
+  </nav>
+
+  <!-- ======================== WORKSPACE HAI CỘT ======================== -->
+  <div class="app-workspace" id="workspace">
+    <!-- CỘT BÊN TRÁI (30%): ĐIỀU KHIỂN, HƯỚNG DẪN & THỐNG KÊ -->
+    <aside class="sidebar" id="sidebar" aria-label="Bảng điều khiển học tập">
+      <!-- Chuyển đổi chế độ học -->
+      <div>
+        <div class="panel-section-title">Chế độ học tập</div>
+        <div class="mode-switcher" role="tablist" aria-label="Chọn chế độ học tập">
+          <button type="button" class="mode-btn active" id="btnModeRead" role="tab" aria-selected="true">
+            <span>1. ĐỌC VÀ GHI NHỚ</span>
+            <span class="mode-btn-tag">Lật nghĩa</span>
+          </button>
+          <button type="button" class="mode-btn mode-practice" id="btnModePractice" role="tab" aria-selected="false">
+            <span>2. LUYỆN TẬP ĐIỀN TỪ</span>
+            <span class="mode-btn-tag">Active Recall</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hướng dẫn quy trình học tập (có thể thu gọn/mở rộng) -->
+      <div class="guide-box is-open" id="guideBox">
+        <button type="button" class="guide-toggle" id="guideToggle" aria-expanded="true">
+          <span>Hướng dẫn quy trình học tập</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <div class="guide-content">
+          <ol>
+            <li>Đọc tự nhiên toàn bộ đoạn văn tiếng Anh ở khung bên phải.</li>
+            <li>Chạm trực tiếp vào từ hoặc cụm từ <strong>in đậm</strong> chưa nhớ để lật nghĩa tiếng Việt ngay tại chỗ.</li>
+            <li>Chuyển sang <strong>Luyện tập điền từ</strong> để tự gõ lại từ tiếng Anh theo gợi ý tiếng Việt và ngữ cảnh.</li>
+          </ol>
+          <div class="guide-flow">
+            Đọc bài → Tra cứu từ chưa nhớ → Đọc lại → Điền từ → Nộp bài → Ôn lại từ sai
+          </div>
+        </div>
+      </div>
+
+      <!-- Thông tin bài đọc & Thống kê tiến độ -->
+      <div>
+        <div class="panel-section-title">Thông tin &amp; Thống kê bài đọc</div>
+        <div class="stats-card">
+          <div class="passage-meta-box">
+            <span class="passage-meta-label" id="metaPassageIndex">BÀI ĐỌC 1 / 5</span>
+            <div class="passage-meta-title" id="metaPassageTitle">Office Supplies and Daily Management</div>
+            <div class="passage-meta-topic" id="metaPassageTopic">Chủ đề: Công việc văn phòng &amp; Quản lý vật tư</div>
+          </div>
+
+          <!-- Thống kê riêng cho từng chế độ -->
+          <div id="sidebarStatsContainer"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- THANH KÉO ĐIỀU CHỈNH CHIỀU RỘNG HAI CỘT -->
+    <div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="Điều chỉnh chiều rộng hai khu vực"></div>
+
+    <!-- CỘT BÊN PHẢI (70%): NỘI DUNG BÀI ĐỌC HOẶC BÀI TẬP ĐIỀN TỪ -->
+    <main class="main-panel" id="mainPanel">
+      <div class="content-container" id="mainContentContainer"></div>
+    </main>
+  </div>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="app-footer">
+    <div class="footer-info" id="footerInfo"></div>
+    <div class="footer-actions" id="footerActions"></div>
+  </footer>
+
+  <!-- TOAST THÔNG BÁO -->
+  <div class="toast-box" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       PHẦN 1: DỮ LIỆU 5 BÀI ĐỌC & BẢNG ÁNH XẠ SONG NGỮ TOÀN VĂN
+       - Mỗi bài đọc gồm:
+         + paragraphs: cấu trúc bài đọc tiếng Anh và các từ in đậm mục tiêu { v, m }.
+         + alignments: bảng ánh xạ song ngữ toàn văn [{ id, en, vi, viBold }]
+           hỗ trợ 1-1, 1-nhiều, nhiều-1, nhiều-nhiều và đảo trật tự từ Anh - Việt.
+       ========================================================================== */
+    const PASSAGES_DATA = [
+      {
+        id: 1,
+        title: "A Day at the Office",
+        topic: "Chủ đề: Văn phòng & Vật tư làm việc",
+        paragraphs: [
+          [
+            { t: "I work in a small office, and I " },
+            { v: "am responsible for", m: "chịu trách nhiệm về" },
+            { t: " buying things for everyone. Every Monday, I check the office " },
+            { v: "supplies", m: "vật tư" },
+            { t: " to see what we need. If we do not have enough " },
+            { v: "copy paper", m: "giấy in" },
+            { t: ", I " },
+            { v: "order", m: "đặt hàng" },
+            { t: " more online. We keep our office " },
+            { v: "equipment", m: "thiết bị" },
+            { t: " in a small room at the back of the building. There is also a " },
+            { v: "storage", m: "việc lưu trữ" },
+            { t: " " },
+            { v: "closet", m: "tủ chứa đồ" },
+            { t: ". I always keep some " },
+            { v: "extra", m: "bổ sung, thêm" },
+            { t: " pens and paper there. This helps everyone find what they need and save time at work." }
+          ]
+        ],
+        alignments: [
+          { id: "p1-a01", en: "I", vi: "Tôi" },
+          { id: "p1-a02", en: "work", vi: "làm việc" },
+          { id: "p1-a03", en: "in", vi: "trong" },
+          { id: "p1-a04", en: "a", vi: "một" },
+          { id: "p1-a05", en: "small", vi: "nhỏ" },
+          { id: "p1-a06", en: "office", vi: "văn phòng" },
+          { id: "p1-a07", en: "and", vi: "và" },
+          { id: "p1-a08", en: "I", vi: "tôi" },
+          { id: "p1-a09", en: "am responsible for", vi: "chịu trách nhiệm về", viBold: true },
+          { id: "p1-a10", en: "buying", vi: "việc mua sắm" },
+          { id: "p1-a11", en: "things", vi: "đồ dùng" },
+          { id: "p1-a12", en: "for", vi: "cho" },
+          { id: "p1-a13", en: "everyone", vi: "mọi người" },
+          { id: "p1-a14", en: "Every Monday", vi: "Mỗi thứ Hai" },
+          { id: "p1-a15", en: "I", vi: "tôi" },
+          { id: "p1-a16", en: "check", vi: "kiểm tra" },
+          { id: "p1-a17", en: "the office", vi: "các ... văn phòng" },
+          { id: "p1-a18", en: "supplies", vi: "vật tư", viBold: true },
+          { id: "p1-a19", en: "to see", vi: "để xem" },
+          { id: "p1-a20", en: "what", vi: "gì" },
+          { id: "p1-a21", en: "we", vi: "chúng tôi" },
+          { id: "p1-a22", en: "need", vi: "cần" },
+          { id: "p1-a23", en: "If", vi: "Nếu" },
+          { id: "p1-a24", en: "we do not have", vi: "không có" },
+          { id: "p1-a25", en: "enough", vi: "đủ" },
+          { id: "p1-a26", en: "copy paper", vi: "giấy in", viBold: true },
+          { id: "p1-a27", en: "I", vi: "tôi sẽ" },
+          { id: "p1-a28", en: "order", vi: "đặt hàng", viBold: true },
+          { id: "p1-a29", en: "more", vi: "thêm" },
+          { id: "p1-a30", en: "online", vi: "trên mạng" },
+          { id: "p1-a31", en: "We", vi: "Chúng tôi" },
+          { id: "p1-a32", en: "keep", vi: "để" },
+          { id: "p1-a33", en: "our office", vi: "văn phòng" },
+          { id: "p1-a34", en: "equipment", vi: "thiết bị", viBold: true },
+          { id: "p1-a35", en: "in", vi: "trong" },
+          { id: "p1-a36", en: "a", vi: "một" },
+          { id: "p1-a37", en: "small", vi: "nhỏ" },
+          { id: "p1-a38", en: "room", vi: "căn phòng" },
+          { id: "p1-a39", en: "at the back of", vi: "ở phía sau" },
+          { id: "p1-a40", en: "the building", vi: "tòa nhà" },
+          { id: "p1-a41", en: "There is", vi: "Ở đó ... có" },
+          { id: "p1-a42", en: "also", vi: "cũng" },
+          { id: "p1-a43", en: "a", vi: "một" },
+          { id: "p1-a44", en: "storage", vi: "việc lưu trữ", viBold: true },
+          { id: "p1-a45", en: "closet", vi: "tủ chứa đồ", viBold: true },
+          { id: "p1-a46", en: "I", vi: "Tôi" },
+          { id: "p1-a47", en: "always", vi: "luôn" },
+          { id: "p1-a48", en: "keep", vi: "cất" },
+          { id: "p1-a49", en: "some", vi: "một ít" },
+          { id: "p1-a50", en: "extra", vi: "bổ sung, thêm", viBold: true },
+          { id: "p1-a51", en: "pens", vi: "bút" },
+          { id: "p1-a52", en: "and", vi: "và" },
+          { id: "p1-a53", en: "paper", vi: "giấy" },
+          { id: "p1-a54", en: "there", vi: "ở đó" },
+          { id: "p1-a55", en: "This", vi: "Điều này" },
+          { id: "p1-a56", en: "helps", vi: "giúp" },
+          { id: "p1-a57", en: "everyone", vi: "mọi người" },
+          { id: "p1-a58", en: "find", vi: "tìm thấy" },
+          { id: "p1-a59", en: "what they need", vi: "thứ họ cần" },
+          { id: "p1-a60", en: "and", vi: "và" },
+          { id: "p1-a61", en: "save time", vi: "tiết kiệm thời gian" },
+          { id: "p1-a62", en: "at work", vi: "khi làm việc" }
+        ],
+        viParagraphs: [
+          [
+            { a: "p1-a01", t: "Tôi" }, { t: " " },
+            { a: "p1-a02", t: "làm việc" }, { t: " " },
+            { a: "p1-a03", t: "trong" }, { t: " " },
+            { a: "p1-a04", t: "một" }, { t: " " },
+            { a: "p1-a06", t: "văn phòng" }, { t: " " },
+            { a: "p1-a05", t: "nhỏ" }, { t: " " },
+            { a: "p1-a07", t: "và" }, { t: " " },
+            { a: "p1-a08", t: "tôi" }, { t: " " },
+            { a: "p1-a09", t: "chịu trách nhiệm về", b: true }, { t: " " },
+            { a: "p1-a10", t: "việc mua sắm" }, { t: " " },
+            { a: "p1-a11", t: "đồ dùng" }, { t: " " },
+            { a: "p1-a12", t: "cho" }, { t: " " },
+            { a: "p1-a13", t: "mọi người" }, { t: ". " },
+            { a: "p1-a14", t: "Mỗi thứ Hai" }, { t: ", " },
+            { a: "p1-a15", t: "tôi" }, { t: " " },
+            { a: "p1-a16", t: "kiểm tra" }, { t: " " },
+            { a: "p1-a17", t: "các" }, { t: " " },
+            { a: "p1-a18", t: "vật tư", b: true }, { t: " " },
+            { a: "p1-a17", t: "văn phòng" }, { t: " " },
+            { a: "p1-a19", t: "để xem" }, { t: " " },
+            { a: "p1-a21", t: "chúng tôi" }, { t: " " },
+            { a: "p1-a22", t: "cần" }, { t: " " },
+            { a: "p1-a20", t: "gì" }, { t: ". " },
+            { a: "p1-a23", t: "Nếu" }, { t: " " },
+            { a: "p1-a24", t: "không có" }, { t: " " },
+            { a: "p1-a25", t: "đủ" }, { t: " " },
+            { a: "p1-a26", t: "giấy in", b: true }, { t: ", " },
+            { a: "p1-a27", t: "tôi sẽ" }, { t: " " },
+            { a: "p1-a28", t: "đặt hàng", b: true }, { t: " " },
+            { a: "p1-a29", t: "thêm" }, { t: " " },
+            { a: "p1-a30", t: "trên mạng" }, { t: ". " },
+            { a: "p1-a31", t: "Chúng tôi" }, { t: " " },
+            { a: "p1-a32", t: "để" }, { t: " " },
+            { a: "p1-a34", t: "thiết bị", b: true }, { t: " " },
+            { a: "p1-a33", t: "văn phòng" }, { t: " " },
+            { a: "p1-a35", t: "trong" }, { t: " " },
+            { a: "p1-a36", t: "một" }, { t: " " },
+            { a: "p1-a38", t: "căn phòng" }, { t: " " },
+            { a: "p1-a37", t: "nhỏ" }, { t: " " },
+            { a: "p1-a39", t: "ở phía sau" }, { t: " " },
+            { a: "p1-a40", t: "tòa nhà" }, { t: ". " },
+            { a: "p1-a41", t: "Ở đó" }, { t: " " },
+            { a: "p1-a42", t: "cũng" }, { t: " " },
+            { a: "p1-a41", t: "có" }, { t: " " },
+            { a: "p1-a43", t: "một" }, { t: " " },
+            { a: "p1-a45", t: "tủ chứa đồ", b: true }, { t: " dành cho " },
+            { a: "p1-a44", t: "việc lưu trữ", b: true }, { t: ". " },
+            { a: "p1-a46", t: "Tôi" }, { t: " " },
+            { a: "p1-a47", t: "luôn" }, { t: " " },
+            { a: "p1-a48", t: "cất" }, { t: " " },
+            { a: "p1-a49", t: "một ít" }, { t: " " },
+            { a: "p1-a51", t: "bút" }, { t: " " },
+            { a: "p1-a52", t: "và" }, { t: " " },
+            { a: "p1-a53", t: "giấy" }, { t: " " },
+            { a: "p1-a50", t: "bổ sung, thêm", b: true }, { t: " " },
+            { a: "p1-a54", t: "ở đó" }, { t: ". " },
+            { a: "p1-a55", t: "Điều này" }, { t: " " },
+            { a: "p1-a56", t: "giúp" }, { t: " " },
+            { a: "p1-a57", t: "mọi người" }, { t: " " },
+            { a: "p1-a58", t: "tìm thấy" }, { t: " " },
+            { a: "p1-a59", t: "thứ họ cần" }, { t: " " },
+            { a: "p1-a60", t: "và" }, { t: " " },
+            { a: "p1-a61", t: "tiết kiệm thời gian" }, { t: " " },
+            { a: "p1-a62", t: "khi làm việc" }, { t: "." }
+          ]
+        ]
+      },
+      {
+        id: 2,
+        title: "A new apartment",
+        topic: "Chủ đề: Thuê căn hộ & Sửa chữa",
+        paragraphs: [
+          [
+            { t: "Last week, I met a " },
+            { v: "real estate agent", m: "nhân viên môi giới bất động sản" },
+            { t: " because I wanted to find a new apartment. She showed me a beautiful apartment " },
+            { v: "on the right side of", m: "ở phía bên phải của" },
+            { t: " the street. It had two bedrooms and a small kitchen. However, something was wrong with the refrigerator. The agent said she would check with the owner and ask a " },
+            { v: "technician", m: "kỹ thuật viên" },
+            { t: " to come and fix it. The next day, the technician came and wrote a " },
+            { v: "report", m: "báo cáo" },
+            { t: " about the problem. I was happy because everything worked well after that." }
+          ]
+        ],
+        alignments: [
+          { id: "p2-a01", en: "Last week", vi: "Tuần trước" },
+          { id: "p2-a02", en: "I", vi: "tôi" },
+          { id: "p2-a03", en: "met", vi: "đã gặp" },
+          { id: "p2-a04", en: "a", vi: "một" },
+          { id: "p2-a05", en: "real estate agent", vi: "nhân viên môi giới bất động sản", viBold: true },
+          { id: "p2-a06", en: "because", vi: "vì" },
+          { id: "p2-a07", en: "I", vi: "tôi" },
+          { id: "p2-a08", en: "wanted to", vi: "muốn" },
+          { id: "p2-a09", en: "find", vi: "tìm" },
+          { id: "p2-a10", en: "a", vi: "một" },
+          { id: "p2-a11", en: "new", vi: "mới" },
+          { id: "p2-a12", en: "apartment", vi: "căn hộ" },
+          { id: "p2-a13", en: "She", vi: "Cô ấy" },
+          { id: "p2-a14", en: "showed me", vi: "đã dẫn tôi đi xem" },
+          { id: "p2-a15", en: "a", vi: "một" },
+          { id: "p2-a16", en: "beautiful", vi: "rất đẹp" },
+          { id: "p2-a17", en: "apartment", vi: "căn hộ" },
+          { id: "p2-a18", en: "on the right side of", vi: "ở phía bên phải của", viBold: true },
+          { id: "p2-a19", en: "the street", vi: "con phố" },
+          { id: "p2-a20", en: "It", vi: "Căn hộ" },
+          { id: "p2-a21", en: "had", vi: "có" },
+          { id: "p2-a22", en: "two", vi: "hai" },
+          { id: "p2-a23", en: "bedrooms", vi: "phòng ngủ" },
+          { id: "p2-a24", en: "and", vi: "và" },
+          { id: "p2-a25", en: "a", vi: "một" },
+          { id: "p2-a26", en: "small", vi: "nhỏ" },
+          { id: "p2-a27", en: "kitchen", vi: "nhà bếp" },
+          { id: "p2-a28", en: "However", vi: "Tuy nhiên" },
+          { id: "p2-a29", en: "something was wrong with", vi: "gặp trục trặc" },
+          { id: "p2-a30", en: "the refrigerator", vi: "chiếc tủ lạnh" },
+          { id: "p2-a31", en: "The agent", vi: "Nhân viên môi giới" },
+          { id: "p2-a32", en: "said", vi: "nói rằng" },
+          { id: "p2-a33", en: "she would", vi: "cô ấy sẽ" },
+          { id: "p2-a34", en: "check with", vi: "trao đổi với" },
+          { id: "p2-a35", en: "the owner", vi: "chủ nhà" },
+          { id: "p2-a36", en: "and", vi: "và" },
+          { id: "p2-a37", en: "ask", vi: "nhờ" },
+          { id: "p2-a38", en: "a", vi: "một" },
+          { id: "p2-a39", en: "technician", vi: "kỹ thuật viên", viBold: true },
+          { id: "p2-a40", en: "to come", vi: "đến" },
+          { id: "p2-a41", en: "and", vi: "và" },
+          { id: "p2-a42", en: "fix it", vi: "sửa nó" },
+          { id: "p2-a43", en: "The next day", vi: "Ngày hôm sau" },
+          { id: "p2-a44", en: "the technician", vi: "người kỹ thuật viên" },
+          { id: "p2-a45", en: "came", vi: "đã tới" },
+          { id: "p2-a46", en: "and", vi: "và" },
+          { id: "p2-a47", en: "wrote", vi: "viết" },
+          { id: "p2-a48", en: "a", vi: "một bản" },
+          { id: "p2-a49", en: "report", vi: "báo cáo", viBold: true },
+          { id: "p2-a50", en: "about", vi: "về" },
+          { id: "p2-a51", en: "the problem", vi: "sự cố này" },
+          { id: "p2-a52", en: "I", vi: "Tôi" },
+          { id: "p2-a53", en: "was happy", vi: "rất vui" },
+          { id: "p2-a54", en: "because", vi: "vì" },
+          { id: "p2-a55", en: "everything", vi: "mọi thứ" },
+          { id: "p2-a56", en: "worked well", vi: "đều hoạt động tốt" },
+          { id: "p2-a57", en: "after that", vi: "sau đó" }
+        ],
+        viParagraphs: [
+          [
+            { a: "p2-a01", t: "Tuần trước" }, { t: ", " },
+            { a: "p2-a02", t: "tôi" }, { t: " " },
+            { a: "p2-a03", t: "đã gặp" }, { t: " " },
+            { a: "p2-a04", t: "một" }, { t: " " },
+            { a: "p2-a05", t: "nhân viên môi giới bất động sản", b: true }, { t: " " },
+            { a: "p2-a06", t: "vì" }, { t: " " },
+            { a: "p2-a07", t: "tôi" }, { t: " " },
+            { a: "p2-a08", t: "muốn" }, { t: " " },
+            { a: "p2-a09", t: "tìm" }, { t: " " },
+            { a: "p2-a10", t: "một" }, { t: " " },
+            { a: "p2-a12", t: "căn hộ" }, { t: " " },
+            { a: "p2-a11", t: "mới" }, { t: ". " },
+            { a: "p2-a13", t: "Cô ấy" }, { t: " " },
+            { a: "p2-a14", t: "đã dẫn tôi đi xem" }, { t: " " },
+            { a: "p2-a15", t: "một" }, { t: " " },
+            { a: "p2-a17", t: "căn hộ" }, { t: " " },
+            { a: "p2-a16", t: "rất đẹp" }, { t: " " },
+            { a: "p2-a18", t: "ở phía bên phải của", b: true }, { t: " " },
+            { a: "p2-a19", t: "con phố" }, { t: ". " },
+            { a: "p2-a20", t: "Căn hộ" }, { t: " " },
+            { a: "p2-a21", t: "có" }, { t: " " },
+            { a: "p2-a22", t: "hai" }, { t: " " },
+            { a: "p2-a23", t: "phòng ngủ" }, { t: " " },
+            { a: "p2-a24", t: "và" }, { t: " " },
+            { a: "p2-a25", t: "một" }, { t: " " },
+            { a: "p2-a27", t: "nhà bếp" }, { t: " " },
+            { a: "p2-a26", t: "nhỏ" }, { t: ". " },
+            { a: "p2-a28", t: "Tuy nhiên" }, { t: ", " },
+            { a: "p2-a30", t: "chiếc tủ lạnh" }, { t: " lại " },
+            { a: "p2-a29", t: "gặp trục trặc" }, { t: ". " },
+            { a: "p2-a31", t: "Nhân viên môi giới" }, { t: " " },
+            { a: "p2-a32", t: "nói rằng" }, { t: " " },
+            { a: "p2-a33", t: "cô ấy sẽ" }, { t: " " },
+            { a: "p2-a34", t: "trao đổi với" }, { t: " " },
+            { a: "p2-a35", t: "chủ nhà" }, { t: " " },
+            { a: "p2-a36", t: "và" }, { t: " " },
+            { a: "p2-a37", t: "nhờ" }, { t: " " },
+            { a: "p2-a38", t: "một" }, { t: " " },
+            { a: "p2-a39", t: "kỹ thuật viên", b: true }, { t: " " },
+            { a: "p2-a40", t: "đến" }, { t: " " },
+            { a: "p2-a41", t: "và" }, { t: " " },
+            { a: "p2-a42", t: "sửa nó" }, { t: ". " },
+            { a: "p2-a43", t: "Ngày hôm sau" }, { t: ", " },
+            { a: "p2-a44", t: "người kỹ thuật viên" }, { t: " " },
+            { a: "p2-a45", t: "đã tới" }, { t: " " },
+            { a: "p2-a46", t: "và" }, { t: " " },
+            { a: "p2-a47", t: "viết" }, { t: " " },
+            { a: "p2-a48", t: "một bản" }, { t: " " },
+            { a: "p2-a49", t: "báo cáo", b: true }, { t: " " },
+            { a: "p2-a50", t: "về" }, { t: " " },
+            { a: "p2-a51", t: "sự cố này" }, { t: ". " },
+            { a: "p2-a52", t: "Tôi" }, { t: " " },
+            { a: "p2-a53", t: "rất vui" }, { t: " " },
+            { a: "p2-a54", t: "vì" }, { t: " " },
+            { a: "p2-a55", t: "mọi thứ" }, { t: " " },
+            { a: "p2-a56", t: "đều hoạt động tốt" }, { t: " " },
+            { a: "p2-a57", t: "sau đó" }, { t: "." }
+          ]
+        ]
+      },
+      {
+        id: 3,
+        title: "An Afternoon at the Clinic",
+        topic: "Chủ đề: Phòng khám & Công việc trực ca",
+        paragraphs: [
+          [
+            { t: "My sister works at a small " },
+            { v: "clinic", m: "phòng khám" },
+            { t: " near our house. Yesterday, she " },
+            { v: "covered", m: "làm thay, trực thay" },
+            { t: " her friend's " },
+            { v: "shift", m: "ca làm việc" },
+            { t: " because her friend was sick. A man came to the clinic to see a doctor. My sister clicked on a " },
+            { v: "check box", m: "ô đánh dấu" },
+            { t: " on the computer to confirm that he came. While waiting for the doctor, he listened to an " },
+            { v: "audiobook", m: "sách nói" },
+            { t: " about a " },
+            { v: "mystery", m: "truyện trinh thám, bí ẩn" },
+            { t: " on his phone. However, the volume was too high. My sister asked him to " },
+            { v: "turn down", m: "giảm nhỏ" },
+            { t: " the sound because other people were trying to relax." }
+          ]
+        ],
+        alignments: [
+          { id: "p3-a01", en: "My sister", vi: "Chị gái tôi" },
+          { id: "p3-a02", en: "works", vi: "làm việc" },
+          { id: "p3-a03", en: "at", vi: "tại" },
+          { id: "p3-a04", en: "a", vi: "một" },
+          { id: "p3-a05", en: "small", vi: "nhỏ" },
+          { id: "p3-a06", en: "clinic", vi: "phòng khám", viBold: true },
+          { id: "p3-a07", en: "near", vi: "gần" },
+          { id: "p3-a08", en: "our house", vi: "nhà chúng tôi" },
+          { id: "p3-a09", en: "Yesterday", vi: "Hôm qua" },
+          { id: "p3-a10", en: "she", vi: "chị ấy đã" },
+          { id: "p3-a11", en: "covered", vi: "làm thay, trực thay", viBold: true },
+          { id: "p3-a12", en: "her friend's", vi: "cho bạn mình" },
+          { id: "p3-a13", en: "shift", vi: "ca làm việc", viBold: true },
+          { id: "p3-a14", en: "because", vi: "vì" },
+          { id: "p3-a15", en: "her friend", vi: "cô bạn đó" },
+          { id: "p3-a16", en: "was sick", vi: "bị ốm" },
+          { id: "p3-a17", en: "A man", vi: "Một người đàn ông" },
+          { id: "p3-a18", en: "came", vi: "đến" },
+          { id: "p3-a19", en: "to the clinic", vi: "phòng khám" },
+          { id: "p3-a20", en: "to see a doctor", vi: "để gặp bác sĩ" },
+          { id: "p3-a21", en: "My sister", vi: "Chị tôi" },
+          { id: "p3-a22", en: "clicked on", vi: "đã nhấp chuột vào" },
+          { id: "p3-a23", en: "a", vi: "một" },
+          { id: "p3-a24", en: "check box", vi: "ô đánh dấu", viBold: true },
+          { id: "p3-a25", en: "on the computer", vi: "trên máy tính" },
+          { id: "p3-a26", en: "to confirm", vi: "để xác nhận" },
+          { id: "p3-a27", en: "that he came", vi: "rằng ông ấy đã tới" },
+          { id: "p3-a28", en: "While waiting for", vi: "Trong lúc chờ" },
+          { id: "p3-a29", en: "the doctor", vi: "bác sĩ" },
+          { id: "p3-a30", en: "he", vi: "ông ấy" },
+          { id: "p3-a31", en: "listened to", vi: "nghe" },
+          { id: "p3-a32", en: "an", vi: "một cuốn" },
+          { id: "p3-a33", en: "audiobook", vi: "sách nói", viBold: true },
+          { id: "p3-a34", en: "about", vi: "về" },
+          { id: "p3-a35", en: "a", vi: "một" },
+          { id: "p3-a36", en: "mystery", vi: "truyện trinh thám, bí ẩn", viBold: true },
+          { id: "p3-a37", en: "on his phone", vi: "trên điện thoại" },
+          { id: "p3-a38", en: "However", vi: "Tuy nhiên" },
+          { id: "p3-a39", en: "the volume", vi: "âm lượng" },
+          { id: "p3-a40", en: "was too high", vi: "lại quá lớn" },
+          { id: "p3-a41", en: "My sister", vi: "Chị tôi" },
+          { id: "p3-a42", en: "asked him to", vi: "đã đề nghị ông ấy" },
+          { id: "p3-a43", en: "turn down", vi: "giảm nhỏ", viBold: true },
+          { id: "p3-a44", en: "the sound", vi: "âm thanh xuống" },
+          { id: "p3-a45", en: "because", vi: "vì" },
+          { id: "p3-a46", en: "other people", vi: "những người khác" },
+          { id: "p3-a47", en: "were trying to", vi: "đang cố gắng" },
+          { id: "p3-a48", en: "relax", vi: "nghỉ ngơi" }
+        ],
+        viParagraphs: [
+          [
+            { a: "p3-a01", t: "Chị gái tôi" }, { t: " " },
+            { a: "p3-a02", t: "làm việc" }, { t: " " },
+            { a: "p3-a03", t: "tại" }, { t: " " },
+            { a: "p3-a04", t: "một" }, { t: " " },
+            { a: "p3-a06", t: "phòng khám", b: true }, { t: " " },
+            { a: "p3-a05", t: "nhỏ" }, { t: " " },
+            { a: "p3-a07", t: "gần" }, { t: " " },
+            { a: "p3-a08", t: "nhà chúng tôi" }, { t: ". " },
+            { a: "p3-a09", t: "Hôm qua" }, { t: ", " },
+            { a: "p3-a10", t: "chị ấy đã" }, { t: " " },
+            { a: "p3-a11", t: "làm thay, trực thay", b: true }, { t: " " },
+            { a: "p3-a13", t: "ca làm việc", b: true }, { t: " " },
+            { a: "p3-a12", t: "cho bạn mình" }, { t: " " },
+            { a: "p3-a14", t: "vì" }, { t: " " },
+            { a: "p3-a15", t: "cô bạn đó" }, { t: " " },
+            { a: "p3-a16", t: "bị ốm" }, { t: ". " },
+            { a: "p3-a17", t: "Một người đàn ông" }, { t: " " },
+            { a: "p3-a18", t: "đến" }, { t: " " },
+            { a: "p3-a19", t: "phòng khám" }, { t: " " },
+            { a: "p3-a20", t: "để gặp bác sĩ" }, { t: ". " },
+            { a: "p3-a21", t: "Chị tôi" }, { t: " " },
+            { a: "p3-a22", t: "đã nhấp chuột vào" }, { t: " " },
+            { a: "p3-a23", t: "một" }, { t: " " },
+            { a: "p3-a24", t: "ô đánh dấu", b: true }, { t: " " },
+            { a: "p3-a25", t: "trên máy tính" }, { t: " " },
+            { a: "p3-a26", t: "để xác nhận" }, { t: " " },
+            { a: "p3-a27", t: "rằng ông ấy đã tới" }, { t: ". " },
+            { a: "p3-a28", t: "Trong lúc chờ" }, { t: " " },
+            { a: "p3-a29", t: "bác sĩ" }, { t: ", " },
+            { a: "p3-a30", t: "ông ấy" }, { t: " " },
+            { a: "p3-a31", t: "nghe" }, { t: " " },
+            { a: "p3-a32", t: "một cuốn" }, { t: " " },
+            { a: "p3-a33", t: "sách nói", b: true }, { t: " " },
+            { a: "p3-a34", t: "về" }, { t: " " },
+            { a: "p3-a35", t: "một" }, { t: " " },
+            { a: "p3-a36", t: "truyện trinh thám, bí ẩn", b: true }, { t: " " },
+            { a: "p3-a37", t: "trên điện thoại" }, { t: ". " },
+            { a: "p3-a38", t: "Tuy nhiên" }, { t: ", " },
+            { a: "p3-a39", t: "âm lượng" }, { t: " " },
+            { a: "p3-a40", t: "lại quá lớn" }, { t: ". " },
+            { a: "p3-a41", t: "Chị tôi" }, { t: " " },
+            { a: "p3-a42", t: "đã đề nghị ông ấy" }, { t: " " },
+            { a: "p3-a43", t: "giảm nhỏ", b: true }, { t: " " },
+            { a: "p3-a44", t: "âm thanh xuống" }, { t: " " },
+            { a: "p3-a45", t: "vì" }, { t: " " },
+            { a: "p3-a46", t: "những người khác" }, { t: " " },
+            { a: "p3-a47", t: "đang cố gắng" }, { t: " " },
+            { a: "p3-a48", t: "nghỉ ngơi" }, { t: "." }
+          ]
+        ]
+      },
+      {
+        id: 4,
+        title: "Preparing Food for a Meeting",
+        topic: "Chủ đề: Ẩm thực & Chuẩn bị tiệc họp",
+        paragraphs: [
+          [
+            { t: "Our company will have an important meeting next Friday. We decided to hire a " },
+            { v: "catering", m: "dịch vụ cung cấp ăn uống" },
+            { t: " company to supply food and drinks for everyone. The cook has a simple " },
+            { v: "recipe", m: "công thức nấu ăn" },
+            { t: " for a chicken dish. He used a " },
+            { v: "stove", m: "bếp nấu" },
+            { t: " to cook some vegetables and an " },
+            { v: "oven", m: "lò nướng" },
+            { t: " to make some baked potatoes. " },
+            { v: "Today's special", m: "món đặc biệt hôm nay" },
+            { t: " was chicken with potatoes and fresh vegetables. We tried the food and really liked it. We think everyone at the meeting will enjoy the meal." }
+          ]
+        ],
+        alignments: [
+          { id: "p4-a01", en: "Our company", vi: "Công ty chúng tôi" },
+          { id: "p4-a02", en: "will have", vi: "sẽ có" },
+          { id: "p4-a03", en: "an", vi: "một" },
+          { id: "p4-a04", en: "important", vi: "quan trọng" },
+          { id: "p4-a05", en: "meeting", vi: "cuộc họp" },
+          { id: "p4-a06", en: "next Friday", vi: "vào thứ Sáu tới" },
+          { id: "p4-a07", en: "We", vi: "Chúng tôi" },
+          { id: "p4-a08", en: "decided to", vi: "quyết định" },
+          { id: "p4-a09", en: "hire", vi: "thuê" },
+          { id: "p4-a10", en: "a", vi: "một" },
+          { id: "p4-a11", en: "catering", vi: "dịch vụ cung cấp ăn uống", viBold: true },
+          { id: "p4-a12", en: "company", vi: "công ty" },
+          { id: "p4-a13", en: "to supply", vi: "để chuẩn bị" },
+          { id: "p4-a14", en: "food", vi: "đồ ăn" },
+          { id: "p4-a15", en: "and", vi: "và" },
+          { id: "p4-a16", en: "drinks", vi: "thức uống" },
+          { id: "p4-a17", en: "for everyone", vi: "cho mọi người" },
+          { id: "p4-a18", en: "The cook", vi: "Người đầu bếp" },
+          { id: "p4-a19", en: "has", vi: "có" },
+          { id: "p4-a20", en: "a", vi: "một" },
+          { id: "p4-a21", en: "simple", vi: "đơn giản" },
+          { id: "p4-a22", en: "recipe", vi: "công thức nấu ăn", viBold: true },
+          { id: "p4-a23", en: "for a chicken dish", vi: "cho món thịt gà" },
+          { id: "p4-a24", en: "He", vi: "Ông ấy" },
+          { id: "p4-a25", en: "used", vi: "đã dùng" },
+          { id: "p4-a26", en: "a", vi: "một chiếc" },
+          { id: "p4-a27", en: "stove", vi: "bếp nấu", viBold: true },
+          { id: "p4-a28", en: "to cook", vi: "để nấu" },
+          { id: "p4-a29", en: "some vegetables", vi: "một ít rau củ" },
+          { id: "p4-a30", en: "and", vi: "và" },
+          { id: "p4-a31", en: "an", vi: "một chiếc" },
+          { id: "p4-a32", en: "oven", vi: "lò nướng", viBold: true },
+          { id: "p4-a33", en: "to make", vi: "để làm" },
+          { id: "p4-a34", en: "some baked potatoes", vi: "món khoai tây nướng" },
+          { id: "p4-a35", en: "Today's special", vi: "món đặc biệt hôm nay", viBold: true },
+          { id: "p4-a36", en: "was", vi: "là" },
+          { id: "p4-a37", en: "chicken", vi: "thịt gà" },
+          { id: "p4-a38", en: "with potatoes", vi: "ăn kèm khoai tây" },
+          { id: "p4-a39", en: "and", vi: "và" },
+          { id: "p4-a40", en: "fresh", vi: "tươi" },
+          { id: "p4-a41", en: "vegetables", vi: "rau củ" },
+          { id: "p4-a42", en: "We", vi: "Chúng tôi" },
+          { id: "p4-a43", en: "tried", vi: "đã nếm thử" },
+          { id: "p4-a44", en: "the food", vi: "món ăn" },
+          { id: "p4-a45", en: "and", vi: "và" },
+          { id: "p4-a46", en: "really liked it", vi: "thực sự rất thích" },
+          { id: "p4-a47", en: "We think", vi: "Chúng tôi nghĩ rằng" },
+          { id: "p4-a48", en: "everyone", vi: "mọi người" },
+          { id: "p4-a49", en: "at the meeting", vi: "trong buổi họp" },
+          { id: "p4-a50", en: "will enjoy", vi: "sẽ rất hài lòng với" },
+          { id: "p4-a51", en: "the meal", vi: "bữa ăn này" }
+        ],
+        viParagraphs: [
+          [
+            { a: "p4-a01", t: "Công ty chúng tôi" }, { t: " " },
+            { a: "p4-a02", t: "sẽ có" }, { t: " " },
+            { a: "p4-a03", t: "một" }, { t: " " },
+            { a: "p4-a05", t: "cuộc họp" }, { t: " " },
+            { a: "p4-a04", t: "quan trọng" }, { t: " " },
+            { a: "p4-a06", t: "vào thứ Sáu tới" }, { t: ". " },
+            { a: "p4-a07", t: "Chúng tôi" }, { t: " " },
+            { a: "p4-a08", t: "quyết định" }, { t: " " },
+            { a: "p4-a09", t: "thuê" }, { t: " " },
+            { a: "p4-a10", t: "một" }, { t: " " },
+            { a: "p4-a12", t: "công ty" }, { t: " " },
+            { a: "p4-a11", t: "dịch vụ cung cấp ăn uống", b: true }, { t: " " },
+            { a: "p4-a13", t: "để chuẩn bị" }, { t: " " },
+            { a: "p4-a14", t: "đồ ăn" }, { t: " " },
+            { a: "p4-a15", t: "và" }, { t: " " },
+            { a: "p4-a16", t: "thức uống" }, { t: " " },
+            { a: "p4-a17", t: "cho mọi người" }, { t: ". " },
+            { a: "p4-a18", t: "Người đầu bếp" }, { t: " " },
+            { a: "p4-a19", t: "có" }, { t: " " },
+            { a: "p4-a20", t: "một" }, { t: " " },
+            { a: "p4-a22", t: "công thức nấu ăn", b: true }, { t: " " },
+            { a: "p4-a21", t: "đơn giản" }, { t: " " },
+            { a: "p4-a23", t: "cho món thịt gà" }, { t: ". " },
+            { a: "p4-a24", t: "Ông ấy" }, { t: " " },
+            { a: "p4-a25", t: "đã dùng" }, { t: " " },
+            { a: "p4-a26", t: "một chiếc" }, { t: " " },
+            { a: "p4-a27", t: "bếp nấu", b: true }, { t: " " },
+            { a: "p4-a28", t: "để nấu" }, { t: " " },
+            { a: "p4-a29", t: "một ít rau củ" }, { t: " " },
+            { a: "p4-a30", t: "và" }, { t: " " },
+            { a: "p4-a31", t: "một chiếc" }, { t: " " },
+            { a: "p4-a32", t: "lò nướng", b: true }, { t: " " },
+            { a: "p4-a33", t: "để làm" }, { t: " " },
+            { a: "p4-a34", t: "món khoai tây nướng" }, { t: ". " },
+            { a: "p4-a35", t: "món đặc biệt hôm nay", b: true }, { t: " " },
+            { a: "p4-a36", t: "là" }, { t: " " },
+            { a: "p4-a37", t: "thịt gà" }, { t: " " },
+            { a: "p4-a38", t: "ăn kèm khoai tây" }, { t: " " },
+            { a: "p4-a39", t: "và" }, { t: " " },
+            { a: "p4-a41", t: "rau củ" }, { t: " " },
+            { a: "p4-a40", t: "tươi" }, { t: ". " },
+            { a: "p4-a42", t: "Chúng tôi" }, { t: " " },
+            { a: "p4-a43", t: "đã nếm thử" }, { t: " " },
+            { a: "p4-a44", t: "món ăn" }, { t: " " },
+            { a: "p4-a45", t: "và" }, { t: " " },
+            { a: "p4-a46", t: "thực sự rất thích" }, { t: ". " },
+            { a: "p4-a47", t: "Chúng tôi nghĩ rằng" }, { t: " " },
+            { a: "p4-a48", t: "mọi người" }, { t: " " },
+            { a: "p4-a49", t: "trong buổi họp" }, { t: " " },
+            { a: "p4-a50", t: "sẽ rất hài lòng với" }, { t: " " },
+            { a: "p4-a51", t: "bữa ăn này" }, { t: "." }
+          ]
+        ]
+      },
+      {
+        id: 5,
+        title: "A business convention",
+        topic: "Chủ đề: Hội nghị kinh doanh & Quản lý",
+        paragraphs: [
+          [
+            { t: "My father owns an " },
+            { v: "auto repair shop", m: "cửa hàng sửa chữa ô tô" },
+            { t: " in our town. At his monthly meeting, the " },
+            { v: "management", m: "ban quản lý" },
+            { t: " team talked about a " },
+            { v: "convention", m: "hội nghị" },
+            { t: " for people who work with cars. They made a " },
+            { v: "budget", m: "ngân sách" },
+            { t: " for food, drinks and other things. Each " },
+            { v: "attendee", m: "người tham dự" },
+            { t: " would get a copy of the plan for the day. People could meet each other and learn new ways to fix cars. My father really " },
+            { v: "appreciates", m: "đánh giá cao, trân trọng" },
+            { t: " these events because they help him learn new things and improve his business." }
+          ]
+        ],
+        alignments: [
+          { id: "p5-a01", en: "My father", vi: "Bố tôi" },
+          { id: "p5-a02", en: "owns", vi: "sở hữu" },
+          { id: "p5-a03", en: "an", vi: "một" },
+          { id: "p5-a04", en: "auto repair shop", vi: "cửa hàng sửa chữa ô tô", viBold: true },
+          { id: "p5-a05", en: "in our town", vi: "ở thị trấn của chúng tôi" },
+          { id: "p5-a06", en: "At his monthly meeting", vi: "Tại cuộc họp hàng tháng của ông" },
+          { id: "p5-a07", en: "the", vi: "đội ngũ" },
+          { id: "p5-a08", en: "management", vi: "ban quản lý", viBold: true },
+          { id: "p5-a09", en: "team", vi: "đội ngũ" },
+          { id: "p5-a10", en: "talked about", vi: "đã thảo luận về" },
+          { id: "p5-a11", en: "a", vi: "một" },
+          { id: "p5-a12", en: "convention", vi: "hội nghị", viBold: true },
+          { id: "p5-a13", en: "for people", vi: "dành cho những người" },
+          { id: "p5-a14", en: "who work with cars", vi: "làm nghề liên quan đến ô tô" },
+          { id: "p5-a15", en: "They", vi: "Họ" },
+          { id: "p5-a16", en: "made", vi: "đã lập" },
+          { id: "p5-a17", en: "a", vi: "một khoản" },
+          { id: "p5-a18", en: "budget", vi: "ngân sách", viBold: true },
+          { id: "p5-a19", en: "for food", vi: "cho đồ ăn" },
+          { id: "p5-a20", en: "drinks", vi: "thức uống" },
+          { id: "p5-a21", en: "and other things", vi: "và các khoản khác" },
+          { id: "p5-a22", en: "Each", vi: "Mỗi" },
+          { id: "p5-a23", en: "attendee", vi: "người tham dự", viBold: true },
+          { id: "p5-a24", en: "would get", vi: "sẽ nhận được" },
+          { id: "p5-a25", en: "a copy of", vi: "một bản sao" },
+          { id: "p5-a26", en: "the plan", vi: "kế hoạch hoạt động" },
+          { id: "p5-a27", en: "for the day", vi: "trong ngày" },
+          { id: "p5-a28", en: "People", vi: "Mọi người" },
+          { id: "p5-a29", en: "could meet each other", vi: "có thể gặp gỡ nhau" },
+          { id: "p5-a30", en: "and", vi: "và" },
+          { id: "p5-a31", en: "learn", vi: "học hỏi" },
+          { id: "p5-a32", en: "new ways", vi: "những phương pháp ... mới" },
+          { id: "p5-a33", en: "to fix cars", vi: "sửa xe" },
+          { id: "p5-a34", en: "My father", vi: "Bố tôi" },
+          { id: "p5-a35", en: "really", vi: "thực sự" },
+          { id: "p5-a36", en: "appreciates", vi: "đánh giá cao, trân trọng", viBold: true },
+          { id: "p5-a37", en: "these events", vi: "những sự kiện này" },
+          { id: "p5-a38", en: "because", vi: "vì" },
+          { id: "p5-a39", en: "they", vi: "chúng" },
+          { id: "p5-a40", en: "help him", vi: "giúp ông" },
+          { id: "p5-a41", en: "learn new things", vi: "học thêm nhiều điều mới" },
+          { id: "p5-a42", en: "and", vi: "và" },
+          { id: "p5-a43", en: "improve his business", vi: "cải thiện công việc kinh doanh của mình" }
+        ],
+        viParagraphs: [
+          [
+            { a: "p5-a01", t: "Bố tôi" }, { t: " " },
+            { a: "p5-a02", t: "sở hữu" }, { t: " " },
+            { a: "p5-a03", t: "một" }, { t: " " },
+            { a: "p5-a04", t: "cửa hàng sửa chữa ô tô", b: true }, { t: " " },
+            { a: "p5-a05", t: "ở thị trấn của chúng tôi" }, { t: ". " },
+            { a: "p5-a06", t: "Tại cuộc họp hàng tháng của ông" }, { t: ", " },
+            { a: "p5-a07", t: "đội ngũ" }, { t: " " },
+            { a: "p5-a08", t: "ban quản lý", b: true }, { t: " " },
+            { a: "p5-a10", t: "đã thảo luận về" }, { t: " " },
+            { a: "p5-a11", t: "một" }, { t: " " },
+            { a: "p5-a12", t: "hội nghị", b: true }, { t: " " },
+            { a: "p5-a13", t: "dành cho những người" }, { t: " " },
+            { a: "p5-a14", t: "làm nghề liên quan đến ô tô" }, { t: ". " },
+            { a: "p5-a15", t: "Họ" }, { t: " " },
+            { a: "p5-a16", t: "đã lập" }, { t: " " },
+            { a: "p5-a17", t: "một khoản" }, { t: " " },
+            { a: "p5-a18", t: "ngân sách", b: true }, { t: " " },
+            { a: "p5-a19", t: "cho đồ ăn" }, { t: ", " },
+            { a: "p5-a20", t: "thức uống" }, { t: " " },
+            { a: "p5-a21", t: "và các khoản khác" }, { t: ". " },
+            { a: "p5-a22", t: "Mỗi" }, { t: " " },
+            { a: "p5-a23", t: "người tham dự", b: true }, { t: " " },
+            { a: "p5-a24", t: "sẽ nhận được" }, { t: " " },
+            { a: "p5-a25", t: "một bản sao" }, { t: " " },
+            { a: "p5-a26", t: "kế hoạch hoạt động" }, { t: " " },
+            { a: "p5-a27", t: "trong ngày" }, { t: ". " },
+            { a: "p5-a28", t: "Mọi người" }, { t: " " },
+            { a: "p5-a29", t: "có thể gặp gỡ nhau" }, { t: " " },
+            { a: "p5-a30", t: "và" }, { t: " " },
+            { a: "p5-a31", t: "học hỏi" }, { t: " " },
+            { a: "p5-a32", t: "những phương pháp" }, { t: " " },
+            { a: "p5-a33", t: "sửa xe" }, { t: " " },
+            { a: "p5-a32", t: "mới" }, { t: ". " },
+            { a: "p5-a34", t: "Bố tôi" }, { t: " " },
+            { a: "p5-a35", t: "thực sự" }, { t: " " },
+            { a: "p5-a36", t: "đánh giá cao, trân trọng", b: true }, { t: " " },
+            { a: "p5-a37", t: "những sự kiện này" }, { t: " " },
+            { a: "p5-a38", t: "vì" }, { t: " " },
+            { a: "p5-a39", t: "chúng" }, { t: " " },
+            { a: "p5-a40", t: "giúp ông" }, { t: " " },
+            { a: "p5-a41", t: "học thêm nhiều điều mới" }, { t: " " },
+            { a: "p5-a42", t: "và" }, { t: " " },
+            { a: "p5-a43", t: "cải thiện công việc kinh doanh của mình" }, { t: "." }
+          ]
+        ]
+      },
+      {
+        id: 6,
+        title: "Starting a New Business",
+        topic: "Chủ đề: Khởi nghiệp & Mở cửa hàng",
+        paragraphs: [
+          [
+            { t: "David wants to open an " },
+            { v: "auto repair shop", m: "cửa hàng sửa chữa ô tô" },
+            { t: " with his brother. Last month, they met a " },
+            { v: "real estate agent", m: "nhân viên môi giới bất động sản" },
+            { t: " who showed them a store " },
+            { v: "on the right side of", m: "ở phía bên phải của" },
+            { t: " the road. The building was large, and the monthly rent was low. They have a large " },
+            { v: "budget", m: "ngân sách" },
+            { t: " to buy the necessary " },
+            { v: "equipment", m: "thiết bị" },
+            { t: " and hire two workers. David will be " },
+            { v: "responsible for", m: "chịu trách nhiệm về" },
+            { t: " fixing cars, while his brother will take care of the " },
+            { v: "management", m: "việc quản lý" },
+            { t: " of the shop. They hope to open their business next month." }
+          ]
+        ],
+        alignments: [
+          { id: "p6-a01", en: "David", vi: "David" },
+          { id: "p6-a02", en: "wants to", vi: "muốn" },
+          { id: "p6-a03", en: "open", vi: "mở" },
+          { id: "p6-a04", en: "an", vi: "một" },
+          { id: "p6-a05", en: "auto repair shop", vi: "cửa hàng sửa chữa ô tô", viBold: true },
+          { id: "p6-a06", en: "with his brother", vi: "cùng với anh trai của mình" },
+          { id: "p6-a07", en: "Last month", vi: "Tháng trước" },
+          { id: "p6-a08", en: "they", vi: "họ" },
+          { id: "p6-a09", en: "met", vi: "đã gặp" },
+          { id: "p6-a10", en: "a", vi: "một" },
+          { id: "p6-a11", en: "real estate agent", vi: "nhân viên môi giới bất động sản", viBold: true },
+          { id: "p6-a12", en: "who showed them", vi: "người đã giới thiệu cho họ" },
+          { id: "p6-a13", en: "a store", vi: "một mặt bằng cửa hàng" },
+          { id: "p6-a14", en: "on the right side of", vi: "ở phía bên phải của", viBold: true },
+          { id: "p6-a15", en: "the road", vi: "con đường" },
+          { id: "p6-a16", en: "The building", vi: "Tòa nhà này" },
+          { id: "p6-a17", en: "was large", vi: "rất rộng rãi" },
+          { id: "p6-a18", en: "and", vi: "và" },
+          { id: "p6-a19", en: "the monthly rent", vi: "tiền thuê hàng tháng" },
+          { id: "p6-a20", en: "was low", vi: "lại thấp" },
+          { id: "p6-a21", en: "They", vi: "Họ" },
+          { id: "p6-a22", en: "have", vi: "có" },
+          { id: "p6-a23", en: "a", vi: "một khoản" },
+          { id: "p6-a24", en: "large", vi: "lớn" },
+          { id: "p6-a25", en: "budget", vi: "ngân sách", viBold: true },
+          { id: "p6-a26", en: "to buy", vi: "để mua sắm" },
+          { id: "p6-a27", en: "the necessary", vi: "cần thiết" },
+          { id: "p6-a28", en: "equipment", vi: "thiết bị", viBold: true },
+          { id: "p6-a29", en: "and", vi: "và" },
+          { id: "p6-a30", en: "hire", vi: "thuê" },
+          { id: "p6-a31", en: "two workers", vi: "hai nhân viên" },
+          { id: "p6-a32", en: "David", vi: "David" },
+          { id: "p6-a33", en: "will be", vi: "sẽ" },
+          { id: "p6-a34", en: "responsible for", vi: "chịu trách nhiệm về", viBold: true },
+          { id: "p6-a35", en: "fixing cars", vi: "việc sửa chữa xe" },
+          { id: "p6-a36", en: "while", vi: "trong khi" },
+          { id: "p6-a37", en: "his brother", vi: "anh trai cậu ấy" },
+          { id: "p6-a38", en: "will take care of", vi: "sẽ đảm nhận" },
+          { id: "p6-a39", en: "the", vi: "công tác" },
+          { id: "p6-a40", en: "management", vi: "việc quản lý", viBold: true },
+          { id: "p6-a41", en: "of the shop", vi: "cửa hàng" },
+          { id: "p6-a42", en: "They", vi: "Họ" },
+          { id: "p6-a43", en: "hope to", vi: "hy vọng sẽ" },
+          { id: "p6-a44", en: "open", vi: "khai trương" },
+          { id: "p6-a45", en: "their business", vi: "cơ sở kinh doanh của mình" },
+          { id: "p6-a46", en: "next month", vi: "vào tháng tới" }
+        ],
+        viParagraphs: [
+          [
+            { a: "p6-a01", t: "David" }, { t: " " },
+            { a: "p6-a02", t: "muốn" }, { t: " " },
+            { a: "p6-a03", t: "mở" }, { t: " " },
+            { a: "p6-a04", t: "một" }, { t: " " },
+            { a: "p6-a05", t: "cửa hàng sửa chữa ô tô", b: true }, { t: " " },
+            { a: "p6-a06", t: "cùng với anh trai của mình" }, { t: ". " },
+            { a: "p6-a07", t: "Tháng trước" }, { t: ", " },
+            { a: "p6-a08", t: "họ" }, { t: " " },
+            { a: "p6-a09", t: "đã gặp" }, { t: " " },
+            { a: "p6-a10", t: "một" }, { t: " " },
+            { a: "p6-a11", t: "nhân viên môi giới bất động sản", b: true }, { t: ", " },
+            { a: "p6-a12", t: "người đã giới thiệu cho họ" }, { t: " " },
+            { a: "p6-a13", t: "một mặt bằng cửa hàng" }, { t: " " },
+            { a: "p6-a14", t: "ở phía bên phải của", b: true }, { t: " " },
+            { a: "p6-a15", t: "con đường" }, { t: ". " },
+            { a: "p6-a16", t: "Tòa nhà này" }, { t: " " },
+            { a: "p6-a17", t: "rất rộng rãi" }, { t: " " },
+            { a: "p6-a18", t: "và" }, { t: " " },
+            { a: "p6-a19", t: "tiền thuê hàng tháng" }, { t: " " },
+            { a: "p6-a20", t: "lại thấp" }, { t: ". " },
+            { a: "p6-a21", t: "Họ" }, { t: " " },
+            { a: "p6-a22", t: "có" }, { t: " " },
+            { a: "p6-a23", t: "một khoản" }, { t: " " },
+            { a: "p6-a25", t: "ngân sách", b: true }, { t: " " },
+            { a: "p6-a24", t: "lớn" }, { t: " " },
+            { a: "p6-a26", t: "để mua sắm" }, { t: " các " },
+            { a: "p6-a28", t: "thiết bị", b: true }, { t: " " },
+            { a: "p6-a27", t: "cần thiết" }, { t: " " },
+            { a: "p6-a29", t: "và" }, { t: " " },
+            { a: "p6-a30", t: "thuê" }, { t: " " },
+            { a: "p6-a31", t: "hai nhân viên" }, { t: ". " },
+            { a: "p6-a32", t: "David" }, { t: " " },
+            { a: "p6-a33", t: "sẽ" }, { t: " " },
+            { a: "p6-a34", t: "chịu trách nhiệm về", b: true }, { t: " " },
+            { a: "p6-a35", t: "việc sửa chữa xe" }, { t: ", " },
+            { a: "p6-a36", t: "trong khi" }, { t: " " },
+            { a: "p6-a37", t: "anh trai cậu ấy" }, { t: " " },
+            { a: "p6-a38", t: "sẽ đảm nhận" }, { t: " " },
+            { a: "p6-a40", t: "việc quản lý", b: true }, { t: " " },
+            { a: "p6-a41", t: "cửa hàng" }, { t: ". " },
+            { a: "p6-a42", t: "Họ" }, { t: " " },
+            { a: "p6-a43", t: "hy vọng sẽ" }, { t: " " },
+            { a: "p6-a44", t: "khai trương" }, { t: " " },
+            { a: "p6-a45", t: "cơ sở kinh doanh của mình" }, { t: " " },
+            { a: "p6-a46", t: "vào tháng tới" }, { t: "." }
+          ]
+        ]
+      },
+      {
+        id: 7,
+        title: "A Food Event at School",
+        topic: "Chủ đề: Sự kiện ẩm thực tại trường học",
+        paragraphs: [
+          [
+            { t: "Our school is going to hold a cooking " },
+            { v: "convention", m: "hội nghị, sự kiện lớn" },
+            { t: " next Saturday. During a meeting, the teachers decided to invite a " },
+            { v: "catering", m: "dịch vụ cung cấp ăn uống" },
+            { t: " company to supply food and drinks. Each " },
+            { v: "attendee", m: "người tham dự" },
+            { t: " can learn how to cook a new dish. My teacher will share her favourite " },
+            { v: "recipe", m: "công thức nấu ăn" },
+            { t: " for fish. She will use a " },
+            { v: "stove", m: "bếp nấu" },
+            { t: " to cook vegetables and an " },
+            { v: "oven", m: "lò nướng" },
+            { t: " to prepare baked fish. This dish will be the " },
+            { v: "special", m: "món đặc biệt" },
+            { t: " of the day. Students can also " },
+            { v: "order", m: "đặt món" },
+            { t: " other dishes and enjoy them with their friends." }
+          ]
+        ],
+        alignments: [
+          { id: "p7-a01", en: "Our school", vi: "Trường của chúng tôi" },
+          { id: "p7-a02", en: "is going to", vi: "sắp" },
+          { id: "p7-a03", en: "hold", vi: "tổ chức" },
+          { id: "p7-a04", en: "a", vi: "một" },
+          { id: "p7-a05", en: "cooking", vi: "ẩm thực" },
+          { id: "p7-a06", en: "convention", vi: "hội nghị, sự kiện lớn", viBold: true },
+          { id: "p7-a07", en: "next Saturday", vi: "vào thứ Bảy tới" },
+          { id: "p7-a08", en: "During a meeting", vi: "Trong một cuộc họp" },
+          { id: "p7-a09", en: "the teachers", vi: "các giáo viên" },
+          { id: "p7-a10", en: "decided to", vi: "đã quyết định" },
+          { id: "p7-a11", en: "invite", vi: "mời" },
+          { id: "p7-a12", en: "a", vi: "một" },
+          { id: "p7-a13", en: "catering", vi: "dịch vụ cung cấp ăn uống", viBold: true },
+          { id: "p7-a14", en: "company", vi: "công ty" },
+          { id: "p7-a15", en: "to supply", vi: "để cung cấp" },
+          { id: "p7-a16", en: "food and drinks", vi: "đồ ăn và thức uống" },
+          { id: "p7-a17", en: "Each", vi: "Mỗi" },
+          { id: "p7-a18", en: "attendee", vi: "người tham dự", viBold: true },
+          { id: "p7-a19", en: "can learn", vi: "có thể học" },
+          { id: "p7-a20", en: "how to cook", vi: "cách nấu" },
+          { id: "p7-a21", en: "a new dish", vi: "một món ăn mới" },
+          { id: "p7-a22", en: "My teacher", vi: "Cô giáo của tôi" },
+          { id: "p7-a23", en: "will share", vi: "sẽ chia sẻ" },
+          { id: "p7-a24", en: "her favourite", vi: "yêu thích của cô" },
+          { id: "p7-a25", en: "recipe", vi: "công thức nấu ăn", viBold: true },
+          { id: "p7-a26", en: "for fish", vi: "cho món cá" },
+          { id: "p7-a27", en: "She", vi: "Cô ấy" },
+          { id: "p7-a28", en: "will use", vi: "sẽ dùng" },
+          { id: "p7-a29", en: "a", vi: "một chiếc" },
+          { id: "p7-a30", en: "stove", vi: "bếp nấu", viBold: true },
+          { id: "p7-a31", en: "to cook vegetables", vi: "để nấu rau củ" },
+          { id: "p7-a32", en: "and", vi: "và" },
+          { id: "p7-a33", en: "an", vi: "một chiếc" },
+          { id: "p7-a34", en: "oven", vi: "lò nướng", viBold: true },
+          { id: "p7-a35", en: "to prepare baked fish", vi: "để chế biến món cá nướng" },
+          { id: "p7-a36", en: "This dish", vi: "Món này" },
+          { id: "p7-a37", en: "will be", vi: "sẽ là" },
+          { id: "p7-a38", en: "the", vi: "món" },
+          { id: "p7-a39", en: "special", vi: "món đặc biệt", viBold: true },
+          { id: "p7-a40", en: "of the day", vi: "trong ngày" },
+          { id: "p7-a41", en: "Students", vi: "Học sinh" },
+          { id: "p7-a42", en: "can also", vi: "cũng có thể" },
+          { id: "p7-a43", en: "order", vi: "đặt món", viBold: true },
+          { id: "p7-a44", en: "other dishes", vi: "những món ăn khác" },
+          { id: "p7-a45", en: "and", vi: "và" },
+          { id: "p7-a46", en: "enjoy them", vi: "thưởng thức chúng" },
+          { id: "p7-a47", en: "with their friends", vi: "cùng bạn bè của mình" }
+        ],
+        viParagraphs: [
+          [
+            { a: "p7-a01", t: "Trường của chúng tôi" }, { t: " " },
+            { a: "p7-a02", t: "sắp" }, { t: " " },
+            { a: "p7-a03", t: "tổ chức" }, { t: " " },
+            { a: "p7-a04", t: "một" }, { t: " " },
+            { a: "p7-a06", t: "hội nghị, sự kiện lớn", b: true }, { t: " về " },
+            { a: "p7-a05", t: "ẩm thực" }, { t: " " },
+            { a: "p7-a07", t: "vào thứ Bảy tới" }, { t: ". " },
+            { a: "p7-a08", t: "Trong một cuộc họp" }, { t: ", " },
+            { a: "p7-a09", t: "các giáo viên" }, { t: " " },
+            { a: "p7-a10", t: "đã quyết định" }, { t: " " },
+            { a: "p7-a11", t: "mời" }, { t: " " },
+            { a: "p7-a12", t: "một" }, { t: " " },
+            { a: "p7-a14", t: "công ty" }, { t: " " },
+            { a: "p7-a13", t: "dịch vụ cung cấp ăn uống", b: true }, { t: " " },
+            { a: "p7-a15", t: "để cung cấp" }, { t: " " },
+            { a: "p7-a16", t: "đồ ăn và thức uống" }, { t: ". " },
+            { a: "p7-a17", t: "Mỗi" }, { t: " " },
+            { a: "p7-a18", t: "người tham dự", b: true }, { t: " " },
+            { a: "p7-a19", t: "có thể học" }, { t: " " },
+            { a: "p7-a20", t: "cách nấu" }, { t: " " },
+            { a: "p7-a21", t: "một món ăn mới" }, { t: ". " },
+            { a: "p7-a22", t: "Cô giáo của tôi" }, { t: " " },
+            { a: "p7-a23", t: "sẽ chia sẻ" }, { t: " " },
+            { a: "p7-a25", t: "công thức nấu ăn", b: true }, { t: " " },
+            { a: "p7-a24", t: "yêu thích của cô" }, { t: " " },
+            { a: "p7-a26", t: "cho món cá" }, { t: ". " },
+            { a: "p7-a27", t: "Cô ấy" }, { t: " " },
+            { a: "p7-a28", t: "sẽ dùng" }, { t: " " },
+            { a: "p7-a29", t: "một chiếc" }, { t: " " },
+            { a: "p7-a30", t: "bếp nấu", b: true }, { t: " " },
+            { a: "p7-a31", t: "để nấu rau củ" }, { t: " " },
+            { a: "p7-a32", t: "và" }, { t: " " },
+            { a: "p7-a33", t: "một chiếc" }, { t: " " },
+            { a: "p7-a34", t: "lò nướng", b: true }, { t: " " },
+            { a: "p7-a35", t: "để chế biến món cá nướng" }, { t: ". " },
+            { a: "p7-a36", t: "Món này" }, { t: " " },
+            { a: "p7-a37", t: "sẽ là" }, { t: " " },
+            { a: "p7-a39", t: "món đặc biệt", b: true }, { t: " " },
+            { a: "p7-a40", t: "trong ngày" }, { t: ". " },
+            { a: "p7-a41", t: "Học sinh" }, { t: " " },
+            { a: "p7-a42", t: "cũng có thể" }, { t: " " },
+            { a: "p7-a43", t: "đặt món", b: true }, { t: " " },
+            { a: "p7-a44", t: "những món ăn khác" }, { t: " " },
+            { a: "p7-a45", t: "và" }, { t: " " },
+            { a: "p7-a46", t: "thưởng thức chúng" }, { t: " " },
+            { a: "p7-a47", t: "cùng bạn bè của mình" }, { t: "." }
+          ]
+        ]
+      },
+      {
+        id: 8,
+        title: "Helping a New Worker",
+        topic: "Chủ đề: Hỗ trợ đồng nghiệp mới tại phòng khám",
+        paragraphs: [
+          [
+            { t: "Anna started working at this " },
+            { v: "clinic", m: "phòng khám" },
+            { t: " last week. One morning, she had to " },
+            { v: "cover", m: "làm thay, trực thay" },
+            { t: " her colleague's " },
+            { v: "shift", m: "ca làm việc" },
+            { t: ". She needed to check the " },
+            { v: "supplies", m: "vật tư" },
+            { t: ", but she did not know where they were. She also needed some " },
+            { v: "extra", m: "bổ sung, thêm" },
+            { t: " " },
+            { v: "copy paper", m: "giấy in" },
+            { t: " to print a " },
+            { v: "report", m: "báo cáo" },
+            { t: ". Her manager told her to check with another worker. The worker helped her find supplies, clicked on the " },
+            { v: "check box", m: "ô đánh dấu" },
+            { t: " on the copy of the report. Anna really " },
+            { v: "appreciated", m: "đánh giá cao, trân trọng" },
+            { t: " his help because it made her first week at work much easier." }
+          ]
+        ],
+        alignments: [
+          { id: "p8-a01", en: "Anna", vi: "Anna" },
+          { id: "p8-a02", en: "started working", vi: "bắt đầu làm việc" },
+          { id: "p8-a03", en: "at this", vi: "tại ... này" },
+          { id: "p8-a04", en: "clinic", vi: "phòng khám", viBold: true },
+          { id: "p8-a05", en: "last week", vi: "vào tuần trước" },
+          { id: "p8-a06", en: "One morning", vi: "Một buổi sáng" },
+          { id: "p8-a07", en: "she", vi: "cô ấy" },
+          { id: "p8-a08", en: "had to", vi: "phải" },
+          { id: "p8-a09", en: "cover", vi: "làm thay, trực thay", viBold: true },
+          { id: "p8-a10", en: "her colleague's", vi: "cho đồng nghiệp của mình" },
+          { id: "p8-a11", en: "shift", vi: "ca làm việc", viBold: true },
+          { id: "p8-a12", en: "She", vi: "Cô ấy" },
+          { id: "p8-a13", en: "needed to", vi: "cần" },
+          { id: "p8-a14", en: "check", vi: "kiểm tra" },
+          { id: "p8-a15", en: "the", vi: "các" },
+          { id: "p8-a16", en: "supplies", vi: "vật tư", viBold: true },
+          { id: "p8-a17", en: "but", vi: "nhưng" },
+          { id: "p8-a18", en: "she did not know", vi: "cô không biết" },
+          { id: "p8-a19", en: "where they were", vi: "chúng được cất ở đâu" },
+          { id: "p8-a20", en: "She", vi: "Cô ấy" },
+          { id: "p8-a21", en: "also needed", vi: "cũng cần" },
+          { id: "p8-a22", en: "some", vi: "một ít" },
+          { id: "p8-a23", en: "extra", vi: "bổ sung, thêm", viBold: true },
+          { id: "p8-a24", en: "copy paper", vi: "giấy in", viBold: true },
+          { id: "p8-a25", en: "to print", vi: "để in" },
+          { id: "p8-a26", en: "a", vi: "một bản" },
+          { id: "p8-a27", en: "report", vi: "báo cáo", viBold: true },
+          { id: "p8-a28", en: "Her manager", vi: "Người quản lý của cô" },
+          { id: "p8-a29", en: "told her to", vi: "bảo cô" },
+          { id: "p8-a30", en: "check with", vi: "hỏi thăm" },
+          { id: "p8-a31", en: "another worker", vi: "một nhân viên khác" },
+          { id: "p8-a32", en: "The worker", vi: "Người nhân viên đó" },
+          { id: "p8-a33", en: "helped her", vi: "đã giúp cô" },
+          { id: "p8-a34", en: "find supplies", vi: "tìm vật tư" },
+          { id: "p8-a35", en: "clicked on", vi: "nhấp chuột vào" },
+          { id: "p8-a36", en: "the", vi: "phần" },
+          { id: "p8-a37", en: "check box", vi: "ô đánh dấu", viBold: true },
+          { id: "p8-a38", en: "on the copy of the report", vi: "trên bản sao của báo cáo" },
+          { id: "p8-a39", en: "Anna", vi: "Anna" },
+          { id: "p8-a40", en: "really", vi: "thực sự" },
+          { id: "p8-a41", en: "appreciated", vi: "đánh giá cao, trân trọng", viBold: true },
+          { id: "p8-a42", en: "his help", vi: "sự giúp đỡ của anh ấy" },
+          { id: "p8-a43", en: "because", vi: "vì" },
+          { id: "p8-a44", en: "it made", vi: "điều đó khiến" },
+          { id: "p8-a45", en: "her first week at work", vi: "tuần đầu tiên đi làm của cô" },
+          { id: "p8-a46", en: "much easier", vi: "dễ dàng hơn rất nhiều" }
+        ],
+        viParagraphs: [
+          [
+            { a: "p8-a01", t: "Anna" }, { t: " " },
+            { a: "p8-a02", t: "bắt đầu làm việc" }, { t: " tại " },
+            { a: "p8-a04", t: "phòng khám", b: true }, { t: " này " },
+            { a: "p8-a05", t: "vào tuần trước" }, { t: ". " },
+            { a: "p8-a06", t: "Một buổi sáng" }, { t: ", " },
+            { a: "p8-a07", t: "cô ấy" }, { t: " " },
+            { a: "p8-a08", t: "phải" }, { t: " " },
+            { a: "p8-a09", t: "làm thay, trực thay", b: true }, { t: " " },
+            { a: "p8-a11", t: "ca làm việc", b: true }, { t: " " },
+            { a: "p8-a10", t: "cho đồng nghiệp của mình" }, { t: ". " },
+            { a: "p8-a12", t: "Cô ấy" }, { t: " " },
+            { a: "p8-a13", t: "cần" }, { t: " " },
+            { a: "p8-a14", t: "kiểm tra" }, { t: " " },
+            { a: "p8-a15", t: "các" }, { t: " " },
+            { a: "p8-a16", t: "vật tư", b: true }, { t: ", " },
+            { a: "p8-a17", t: "nhưng" }, { t: " " },
+            { a: "p8-a18", t: "cô không biết" }, { t: " " },
+            { a: "p8-a19", t: "chúng được cất ở đâu" }, { t: ". " },
+            { a: "p8-a20", t: "Cô ấy" }, { t: " " },
+            { a: "p8-a21", t: "cũng cần" }, { t: " " },
+            { a: "p8-a22", t: "một ít" }, { t: " " },
+            { a: "p8-a24", t: "giấy in", b: true }, { t: " " },
+            { a: "p8-a23", t: "bổ sung, thêm", b: true }, { t: " " },
+            { a: "p8-a25", t: "để in" }, { t: " " },
+            { a: "p8-a26", t: "một bản" }, { t: " " },
+            { a: "p8-a27", t: "báo cáo", b: true }, { t: ". " },
+            { a: "p8-a28", t: "Người quản lý của cô" }, { t: " " },
+            { a: "p8-a29", t: "bảo cô" }, { t: " " },
+            { a: "p8-a30", t: "hỏi thăm" }, { t: " " },
+            { a: "p8-a31", t: "một nhân viên khác" }, { t: ". " },
+            { a: "p8-a32", t: "Người nhân viên đó" }, { t: " " },
+            { a: "p8-a33", t: "đã giúp cô" }, { t: " " },
+            { a: "p8-a34", t: "tìm vật tư" }, { t: " và " },
+            { a: "p8-a35", t: "nhấp chuột vào" }, { t: " " },
+            { a: "p8-a37", t: "ô đánh dấu", b: true }, { t: " " },
+            { a: "p8-a38", t: "trên bản sao của báo cáo" }, { t: ". " },
+            { a: "p8-a39", t: "Anna" }, { t: " " },
+            { a: "p8-a40", t: "thực sự" }, { t: " " },
+            { a: "p8-a41", t: "đánh giá cao, trân trọng", b: true }, { t: " " },
+            { a: "p8-a42", t: "sự giúp đỡ của anh ấy" }, { t: " " },
+            { a: "p8-a43", t: "vì" }, { t: " " },
+            { a: "p8-a44", t: "điều đó khiến" }, { t: " " },
+            { a: "p8-a45", t: "tuần đầu tiên đi làm của cô" }, { t: " " },
+            { a: "p8-a46", t: "dễ dàng hơn rất nhiều" }, { t: "." }
+          ]
+        ]
+      },
+      {
+        id: 9,
+        title: "A Strange Sound at Night",
+        topic: "Chủ đề: Sự cố trong nhà & Sửa chữa",
+        paragraphs: [
+          [
+            { t: "Last night, I was listening to an " },
+            { v: "audiobook", m: "sách nói" },
+            { t: " about a " },
+            { v: "mystery", m: "truyện trinh thám, bí ẩn" },
+            { t: ". I heard a strange sound, so I " },
+            { v: "turned down", m: "giảm nhỏ" },
+            { t: " the volume and went into the kitchen. I thought the sound came from the " },
+            { v: "storage", m: "việc lưu trữ" },
+            { t: " " },
+            { v: "closet", m: "tủ chứa đồ" },
+            { t: ". But I found that something was wrong with the refrigerator. The next morning, my father called a " },
+            { v: "technician", m: "kỹ thuật viên" },
+            { t: ". The worker  fixed it and wrote a short " },
+            { v: "report", m: "báo cáo" },
+            { t: ". Now I can listen to my books at night and do not face any problem." }
+          ]
+        ],
+        alignments: [
+          { id: "p9-a01", en: "Last night", vi: "Tối qua" },
+          { id: "p9-a02", en: "I", vi: "tôi" },
+          { id: "p9-a03", en: "was listening to", vi: "đang nghe" },
+          { id: "p9-a04", en: "an", vi: "một cuốn" },
+          { id: "p9-a05", en: "audiobook", vi: "sách nói", viBold: true },
+          { id: "p9-a06", en: "about", vi: "về" },
+          { id: "p9-a07", en: "a", vi: "một" },
+          { id: "p9-a08", en: "mystery", vi: "truyện trinh thám, bí ẩn", viBold: true },
+          { id: "p9-a09", en: "I", vi: "Tôi" },
+          { id: "p9-a10", en: "heard", vi: "nghe thấy" },
+          { id: "p9-a11", en: "a strange sound", vi: "một âm thanh lạ" },
+          { id: "p9-a12", en: "so", vi: "nên" },
+          { id: "p9-a13", en: "I", vi: "tôi đã" },
+          { id: "p9-a14", en: "turned down", vi: "giảm nhỏ", viBold: true },
+          { id: "p9-a15", en: "the volume", vi: "âm lượng" },
+          { id: "p9-a16", en: "and", vi: "và" },
+          { id: "p9-a17", en: "went into", vi: "đi vào" },
+          { id: "p9-a18", en: "the kitchen", vi: "nhà bếp" },
+          { id: "p9-a19", en: "I thought", vi: "Tôi nghĩ rằng" },
+          { id: "p9-a20", en: "the sound", vi: "tiếng động đó" },
+          { id: "p9-a21", en: "came from", vi: "phát ra từ" },
+          { id: "p9-a22", en: "the", vi: "chiếc" },
+          { id: "p9-a23", en: "storage", vi: "việc lưu trữ", viBold: true },
+          { id: "p9-a24", en: "closet", vi: "tủ chứa đồ", viBold: true },
+          { id: "p9-a25", en: "But", vi: "Nhưng" },
+          { id: "p9-a26", en: "I found that", vi: "tôi phát hiện ra rằng" },
+          { id: "p9-a27", en: "something was wrong with", vi: "đang gặp sự cố" },
+          { id: "p9-a28", en: "the refrigerator", vi: "chiếc tủ lạnh" },
+          { id: "p9-a29", en: "The next morning", vi: "Sáng hôm sau" },
+          { id: "p9-a30", en: "my father", vi: "bố tôi" },
+          { id: "p9-a31", en: "called", vi: "đã gọi" },
+          { id: "p9-a32", en: "a", vi: "một" },
+          { id: "p9-a33", en: "technician", vi: "kỹ thuật viên", viBold: true },
+          { id: "p9-a34", en: "The worker", vi: "Người thợ đó" },
+          { id: "p9-a35", en: "fixed it", vi: "đã sửa xong" },
+          { id: "p9-a36", en: "and", vi: "và" },
+          { id: "p9-a37", en: "wrote", vi: "viết" },
+          { id: "p9-a38", en: "a", vi: "một bản" },
+          { id: "p9-a39", en: "short", vi: "ngắn" },
+          { id: "p9-a40", en: "report", vi: "báo cáo", viBold: true },
+          { id: "p9-a41", en: "Now", vi: "Bây giờ" },
+          { id: "p9-a42", en: "I can listen to", vi: "tôi có thể nghe" },
+          { id: "p9-a43", en: "my books", vi: "sách của mình" },
+          { id: "p9-a44", en: "at night", vi: "vào ban đêm" },
+          { id: "p9-a45", en: "and", vi: "và" },
+          { id: "p9-a46", en: "do not face any problem", vi: "không gặp phải bất kỳ rắc rối nào nữa" }
+        ],
+        viParagraphs: [
+          [
+            { a: "p9-a01", t: "Tối qua" }, { t: ", " },
+            { a: "p9-a02", t: "tôi" }, { t: " " },
+            { a: "p9-a03", t: "đang nghe" }, { t: " " },
+            { a: "p9-a04", t: "một cuốn" }, { t: " " },
+            { a: "p9-a05", t: "sách nói", b: true }, { t: " " },
+            { a: "p9-a06", t: "về" }, { t: " " },
+            { a: "p9-a07", t: "một" }, { t: " " },
+            { a: "p9-a08", t: "truyện trinh thám, bí ẩn", b: true }, { t: ". " },
+            { a: "p9-a09", t: "Tôi" }, { t: " " },
+            { a: "p9-a10", t: "nghe thấy" }, { t: " " },
+            { a: "p9-a11", t: "một âm thanh lạ" }, { t: ", " },
+            { a: "p9-a12", t: "nên" }, { t: " " },
+            { a: "p9-a13", t: "tôi đã" }, { t: " " },
+            { a: "p9-a14", t: "giảm nhỏ", b: true }, { t: " " },
+            { a: "p9-a15", t: "âm lượng" }, { t: " " },
+            { a: "p9-a16", t: "và" }, { t: " " },
+            { a: "p9-a17", t: "đi vào" }, { t: " " },
+            { a: "p9-a18", t: "nhà bếp" }, { t: ". " },
+            { a: "p9-a19", t: "Tôi nghĩ rằng" }, { t: " " },
+            { a: "p9-a20", t: "tiếng động đó" }, { t: " " },
+            { a: "p9-a21", t: "phát ra từ" }, { t: " " },
+            { a: "p9-a22", t: "chiếc" }, { t: " " },
+            { a: "p9-a24", t: "tủ chứa đồ", b: true }, { t: " dành cho " },
+            { a: "p9-a23", t: "việc lưu trữ", b: true }, { t: ". " },
+            { a: "p9-a25", t: "Nhưng" }, { t: " " },
+            { a: "p9-a26", t: "tôi phát hiện ra rằng" }, { t: " " },
+            { a: "p9-a28", t: "chiếc tủ lạnh" }, { t: " " },
+            { a: "p9-a27", t: "đang gặp sự cố" }, { t: ". " },
+            { a: "p9-a29", t: "Sáng hôm sau" }, { t: ", " },
+            { a: "p9-a30", t: "bố tôi" }, { t: " " },
+            { a: "p9-a31", t: "đã gọi" }, { t: " " },
+            { a: "p9-a32", t: "một" }, { t: " " },
+            { a: "p9-a33", t: "kỹ thuật viên", b: true }, { t: ". " },
+            { a: "p9-a34", t: "Người thợ đó" }, { t: " " },
+            { a: "p9-a35", t: "đã sửa xong" }, { t: " " },
+            { a: "p9-a36", t: "và" }, { t: " " },
+            { a: "p9-a37", t: "viết" }, { t: " " },
+            { a: "p9-a38", t: "một bản" }, { t: " " },
+            { a: "p9-a40", t: "báo cáo", b: true }, { t: " " },
+            { a: "p9-a39", t: "ngắn" }, { t: ". " },
+            { a: "p9-a41", t: "Bây giờ" }, { t: " " },
+            { a: "p9-a42", t: "tôi có thể nghe" }, { t: " " },
+            { a: "p9-a43", t: "sách của mình" }, { t: " " },
+            { a: "p9-a44", t: "vào ban đêm" }, { t: " " },
+            { a: "p9-a45", t: "và" }, { t: " " },
+            { a: "p9-a46", t: "không gặp phải bất kỳ rắc rối nào nữa" }, { t: "." }
+          ]
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       PHẦN 1B: DỮ LIỆU 9 BÀI TẬP TRẮC NGHIỆM (27 CÂU HỎI · 108 PHƯƠNG ÁN)
+       ========================================================================== */
+    const VOCAB_PRACTICE_DATA = [
+      {
+        passageId: 1,
+        practiceId: "practice-1",
+        title: "Practice 1 – A Day at the Office",
+        questions: [
+          {
+            id: "p1-q1",
+            number: 1,
+            question: "We need to buy some office ______, such as pens and paper.",
+            questionVi: "Chúng ta cần mua một số đồ dùng văn phòng, chẳng hạn như bút và giấy.",
+            options: {
+              A: { text: "supplies", vi: "vật tư, đồ dùng" },
+              B: { text: "reports", vi: "báo cáo" },
+              C: { text: "dishes", vi: "món ăn, bát đĩa" },
+              D: { text: "recipes", vi: "công thức nấu ăn" }
+            },
+            correctAnswer: "A",
+            completedEn: "We need to buy some office supplies, such as pens and paper.",
+            explanation: "Bút và giấy (pens and paper) là những đồ dùng, vật tư văn phòng nên supplies là đáp án phù hợp."
+          },
+          {
+            id: "p1-q2",
+            number: 2,
+            question: "There is not enough paper, so we need to ______ more online.",
+            questionVi: "Không có đủ giấy, vì vậy chúng ta cần đặt hàng thêm trên mạng.",
+            options: {
+              A: { text: "cover", vi: "làm thay, trực thay" },
+              B: { text: "fix", vi: "sửa chữa" },
+              C: { text: "order", vi: "đặt hàng" },
+              D: { text: "turn down", vi: "giảm nhỏ (âm lượng)" }
+            },
+            correctAnswer: "C",
+            completedEn: "There is not enough paper, so we need to order more online.",
+            explanation: "Khi hết hoặc thiếu giấy thì cần đặt mua thêm trên mạng (order more online)."
+          },
+          {
+            id: "p1-q3",
+            number: 3,
+            question: "We keep our extra pens in the ______.",
+            questionVi: "Chúng tôi cất những chiếc bút dự phòng trong tủ chứa đồ.",
+            options: {
+              A: { text: "technician", vi: "kỹ thuật viên" },
+              B: { text: "storage closet", vi: "tủ chứa đồ" },
+              C: { text: "meeting", vi: "cuộc họp" },
+              D: { text: "convention", vi: "hội nghị" }
+            },
+            correctAnswer: "B",
+            completedEn: "We keep our extra pens in the storage closet.",
+            explanation: "Nơi dùng để cất giữ đồ dùng dự phòng như bút là tủ chứa đồ (storage closet)."
+          }
+        ]
+      },
+      {
+        passageId: 2,
+        practiceId: "practice-2",
+        title: "Practice 2 – A New Apartment",
+        questions: [
+          {
+            id: "p2-q1",
+            number: 1,
+            question: "My family wants to buy a new house, so we need to talk to a ______.",
+            questionVi: "Gia đình tôi muốn mua một ngôi nhà mới, vì vậy chúng tôi cần nói chuyện với một nhân viên môi giới bất động sản.",
+            options: {
+              A: { text: "chef", vi: "đầu bếp" },
+              B: { text: "technician", vi: "kỹ thuật viên" },
+              C: { text: "attendee", vi: "người tham dự" },
+              D: { text: "real estate agent", vi: "nhân viên môi giới bất động sản" }
+            },
+            correctAnswer: "D",
+            completedEn: "My family wants to buy a new house, so we need to talk to a real estate agent.",
+            explanation: "Khi muốn mua hoặc thuê nhà, ta cần liên hệ với nhân viên môi giới bất động sản (real estate agent)."
+          },
+          {
+            id: "p2-q2",
+            number: 2,
+            question: "We keep milk and vegetables in the ______.",
+            questionVi: "Chúng tôi bảo quản sữa và rau củ trong tủ lạnh.",
+            options: {
+              A: { text: "refrigerator", vi: "tủ lạnh" },
+              B: { text: "stove", vi: "bếp nấu" },
+              C: { text: "storage closet", vi: "tủ chứa đồ" },
+              D: { text: "oven", vi: "lò nướng" }
+            },
+            correctAnswer: "A",
+            completedEn: "We keep milk and vegetables in the refrigerator.",
+            explanation: "Sữa và rau củ tươi cần được giữ lạnh trong tủ lạnh (refrigerator)."
+          },
+          {
+            id: "p2-q3",
+            number: 3,
+            question: "The computer is not working. Please call a ______ to fix it.",
+            questionVi: "Chiếc máy tính đang không hoạt động. Vui lòng gọi một kỹ thuật viên đến sửa nó.",
+            options: {
+              A: { text: "real estate agent", vi: "nhân viên môi giới bất động sản" },
+              B: { text: "technician", vi: "kỹ thuật viên" },
+              C: { text: "chef", vi: "đầu bếp" },
+              D: { text: "attendee", vi: "người tham dự" }
+            },
+            correctAnswer: "B",
+            completedEn: "The computer is not working. Please call a technician to fix it.",
+            explanation: "Người có chuyên môn sửa chữa máy móc, thiết bị hỏng là kỹ thuật viên (technician)."
+          }
+        ]
+      },
+      {
+        passageId: 3,
+        practiceId: "practice-3",
+        title: "Practice 3 – An Afternoon at the Clinic",
+        questions: [
+          {
+            id: "p3-q1",
+            number: 1,
+            question: "My mother is sick, so she goes to a ______ to see a doctor.",
+            questionVi: "Mẹ tôi bị ốm, vì vậy bà đến phòng khám để gặp bác sĩ.",
+            options: {
+              A: { text: "convention", vi: "hội nghị" },
+              B: { text: "repair shop", vi: "cửa hàng sửa chữa" },
+              C: { text: "clinic", vi: "phòng khám" },
+              D: { text: "storage closet", vi: "tủ chứa đồ" }
+            },
+            correctAnswer: "C",
+            completedEn: "My mother is sick, so she goes to a clinic to see a doctor.",
+            explanation: "Khi bị ốm và cần gặp bác sĩ khám bệnh, ta đến phòng khám (clinic)."
+          },
+          {
+            id: "p3-q2",
+            number: 2,
+            question: "The TV is too loud. Can you ______ the volume?",
+            questionVi: "Ti vi ồn quá. Bạn có thể giảm nhỏ âm lượng xuống được không?",
+            options: {
+              A: { text: "check with", vi: "kiểm tra, trao đổi với" },
+              B: { text: "turn down", vi: "giảm nhỏ" },
+              C: { text: "click on", vi: "nhấp chuột vào" },
+              D: { text: "be responsible for", vi: "chịu trách nhiệm về" }
+            },
+            correctAnswer: "B",
+            completedEn: "The TV is too loud. Can you turn down the volume?",
+            explanation: "Khi âm thanh quá to (too loud), hành động phù hợp là giảm nhỏ âm lượng (turn down the volume)."
+          },
+          {
+            id: "p3-q3",
+            number: 3,
+            question: "I often listen to an ______ before going to bed.",
+            questionVi: "Tôi thường nghe một cuốn sách nói trước khi đi ngủ.",
+            options: {
+              A: { text: "audiobook", vi: "sách nói" },
+              B: { text: "oven", vi: "lò nướng" },
+              C: { text: "office supply", vi: "vật tư văn phòng" },
+              D: { text: "check box", vi: "ô đánh dấu" }
+            },
+            correctAnswer: "A",
+            completedEn: "I often listen to an audiobook before going to bed.",
+            explanation: "Động từ listen to (nghe) đi với thứ có thể nghe được là sách nói (audiobook)."
+          }
+        ]
+      },
+      {
+        passageId: 4,
+        practiceId: "practice-4",
+        title: "Practice 4 – Preparing Food for a Meeting",
+        questions: [
+          {
+            id: "p4-q1",
+            number: 1,
+            question: "My mother follows a ______ to make a chocolate cake.",
+            questionVi: "Mẹ tôi làm theo một công thức nấu ăn để làm bánh sô-cô-la.",
+            options: {
+              A: { text: "budget", vi: "ngân sách" },
+              B: { text: "report", vi: "báo cáo" },
+              C: { text: "convention", vi: "hội nghị" },
+              D: { text: "recipe", vi: "công thức nấu ăn" }
+            },
+            correctAnswer: "D",
+            completedEn: "My mother follows a recipe to make a chocolate cake.",
+            explanation: "Để làm bánh hay nấu món ăn theo hướng dẫn, ta làm theo công thức nấu ăn (recipe)."
+          },
+          {
+            id: "p4-q2",
+            number: 2,
+            question: "Our company wants to ______ two new workers next month.",
+            questionVi: "Công ty của chúng tôi muốn tuyển dụng hai nhân viên mới vào tháng tới.",
+            options: {
+              A: { text: "order", vi: "đặt hàng" },
+              B: { text: "hire", vi: "thuê, tuyển dụng" },
+              C: { text: "cover", vi: "làm thay" },
+              D: { text: "turn down", vi: "giảm nhỏ" }
+            },
+            correctAnswer: "B",
+            completedEn: "Our company wants to hire two new workers next month.",
+            explanation: "Khi công ty cần thêm nhân viên mới, động từ phù hợp là tuyển dụng/thuê (hire)."
+          },
+          {
+            id: "p4-q3",
+            number: 3,
+            question: "She uses a ______ to cook soup.",
+            questionVi: "Cô ấy dùng bếp nấu để nấu súp.",
+            options: {
+              A: { text: "refrigerator", vi: "tủ lạnh" },
+              B: { text: "storage closet", vi: "tủ chứa đồ" },
+              C: { text: "stove", vi: "bếp nấu" },
+              D: { text: "check box", vi: "ô đánh dấu" }
+            },
+            correctAnswer: "C",
+            completedEn: "She uses a stove to cook soup.",
+            explanation: "Để nấu súp (cook soup), ta sử dụng bếp nấu (stove)."
+          }
+        ]
+      },
+      {
+        passageId: 5,
+        practiceId: "practice-5",
+        title: "Practice 5 – A Business Convention",
+        questions: [
+          {
+            id: "p5-q1",
+            number: 1,
+            question: "We have a small ______ of $100 for the school party.",
+            questionVi: "Chúng tôi có một khoản ngân sách nhỏ là 100 đô la cho bữa tiệc của trường.",
+            options: {
+              A: { text: "budget", vi: "ngân sách" },
+              B: { text: "report", vi: "báo cáo" },
+              C: { text: "recipe", vi: "công thức nấu ăn" },
+              D: { text: "shift", vi: "ca làm việc" }
+            },
+            correctAnswer: "A",
+            completedEn: "We have a small budget of $100 for the school party.",
+            explanation: "Khoản tiền dự trù chi tiêu cho một sự kiện ($100) được gọi là ngân sách (budget)."
+          },
+          {
+            id: "p5-q2",
+            number: 2,
+            question: "Each ______ at the event will get a free drink.",
+            questionVi: "Mỗi người tham dự tại sự kiện sẽ nhận được một đồ uống miễn phí.",
+            options: {
+              A: { text: "convention", vi: "hội nghị" },
+              B: { text: "meeting", vi: "cuộc họp" },
+              C: { text: "management", vi: "ban quản lý" },
+              D: { text: "attendee", vi: "người tham dự" }
+            },
+            correctAnswer: "D",
+            completedEn: "Each attendee at the event will get a free drink.",
+            explanation: "Người có mặt tại sự kiện và nhận đồ uống miễn phí là người tham dự (attendee)."
+          },
+          {
+            id: "p5-q3",
+            number: 3,
+            question: "I really ______ your help. Thank you very much.",
+            questionVi: "Tôi thực sự trân trọng sự giúp đỡ của bạn. Cảm ơn bạn rất nhiều.",
+            options: {
+              A: { text: "supply", vi: "cung cấp" },
+              B: { text: "appreciate", vi: "đánh giá cao, trân trọng" },
+              C: { text: "order", vi: "đặt hàng" },
+              D: { text: "hire", vi: "thuê" }
+            },
+            correctAnswer: "B",
+            completedEn: "I really appreciate your help. Thank you very much.",
+            explanation: "Câu sau có lời cảm ơn (Thank you very much) nên từ phù hợp để bày tỏ lòng biết ơn là trân trọng (appreciate)."
+          }
+        ]
+      },
+      {
+        passageId: 6,
+        practiceId: "practice-6",
+        title: "Practice 6 – Starting a New Business",
+        questions: [
+          {
+            id: "p6-q1",
+            number: 1,
+            question: "We pay $300 for our apartment every month. Our ______ rent is $300.",
+            questionVi: "Chúng tôi trả 300 đô la cho căn hộ mỗi tháng. Tiền thuê hàng tháng của chúng tôi là 300 đô la.",
+            options: {
+              A: { text: "extra", vi: "bổ sung, thêm" },
+              B: { text: "baked", vi: "được nướng" },
+              C: { text: "monthly", vi: "hàng tháng" },
+              D: { text: "wrong", vi: "sai, trục trặc" }
+            },
+            correctAnswer: "C",
+            completedEn: "We pay $300 for our apartment every month. Our monthly rent is $300.",
+            explanation: "Câu trước nhắc tới every month (mỗi tháng) nên tiền thuê nhà định kỳ theo tháng là monthly rent."
+          },
+          {
+            id: "p6-q2",
+            number: 2,
+            question: "My father works at an ______, where he fixes cars.",
+            questionVi: "Bố tôi làm việc tại một cửa hàng sửa chữa ô tô, nơi ông sửa xe.",
+            options: {
+              A: { text: "auto repair shop", vi: "cửa hàng sửa chữa ô tô" },
+              B: { text: "catering company", vi: "công ty dịch vụ ăn uống" },
+              C: { text: "clinic", vi: "phòng khám" },
+              D: { text: "storage closet", vi: "tủ chứa đồ" }
+            },
+            correctAnswer: "A",
+            completedEn: "My father works at an auto repair shop, where he fixes cars.",
+            explanation: "Nơi làm việc chuyên sửa chữa ô tô (fixes cars) là cửa hàng sửa chữa ô tô (auto repair shop)."
+          },
+          {
+            id: "p6-q3",
+            number: 3,
+            question: "Mary will ______ buying food for the school party.",
+            questionVi: "Mary sẽ chịu trách nhiệm về việc mua đồ ăn cho bữa tiệc của trường.",
+            options: {
+              A: { text: "turn down", vi: "giảm nhỏ" },
+              B: { text: "be responsible for", vi: "chịu trách nhiệm về" },
+              C: { text: "click on", vi: "nhấp chuột vào" },
+              D: { text: "check with", vi: "trao đổi với" }
+            },
+            correctAnswer: "B",
+            completedEn: "Mary will be responsible for buying food for the school party.",
+            explanation: "Cấu trúc be responsible for + V-ing mang nghĩa chịu trách nhiệm làm việc gì."
+          }
+        ]
+      },
+      {
+        passageId: 7,
+        practiceId: "practice-7",
+        title: "Practice 7 – A Food Event at School",
+        questions: [
+          {
+            id: "p7-q1",
+            number: 1,
+            question: "We need a catering company to ______ food for the party.",
+            questionVi: "Chúng tôi cần một công ty dịch vụ ăn uống để cung cấp đồ ăn cho bữa tiệc.",
+            options: {
+              A: { text: "appreciate", vi: "trân trọng" },
+              B: { text: "cover", vi: "làm thay" },
+              C: { text: "hire", vi: "thuê" },
+              D: { text: "supply", vi: "cung cấp" }
+            },
+            correctAnswer: "D",
+            completedEn: "We need a catering company to supply food for the party.",
+            explanation: "Nhiệm vụ của công ty dịch vụ ăn uống (catering company) là cung cấp đồ ăn (supply food)."
+          },
+          {
+            id: "p7-q2",
+            number: 2,
+            question: "Today's ______ at the restaurant is chicken soup.",
+            questionVi: "Món đặc biệt hôm nay tại nhà hàng là súp gà.",
+            options: {
+              A: { text: "special", vi: "món đặc biệt" },
+              B: { text: "volume", vi: "âm lượng" },
+              C: { text: "budget", vi: "ngân sách" },
+              D: { text: "equipment", vi: "thiết bị" }
+            },
+            correctAnswer: "A",
+            completedEn: "Today's special at the restaurant is chicken soup.",
+            explanation: "Cụm từ Today's special dùng trong nhà hàng để chỉ món đặc biệt của ngày hôm nay."
+          },
+          {
+            id: "p7-q3",
+            number: 3,
+            question: "I use an oven to make ______ potatoes.",
+            questionVi: "Tôi dùng lò nướng để làm món khoai tây nướng.",
+            options: {
+              A: { text: "monthly", vi: "hàng tháng" },
+              B: { text: "extra", vi: "thêm" },
+              C: { text: "baked", vi: "được nướng" },
+              D: { text: "necessary", vi: "cần thiết" }
+            },
+            correctAnswer: "C",
+            completedEn: "I use an oven to make baked potatoes.",
+            explanation: "Dùng lò nướng (oven) để chế biến khoai tây thì tạo ra món khoai tây nướng (baked potatoes)."
+          }
+        ]
+      },
+      {
+        passageId: 8,
+        practiceId: "practice-8",
+        title: "Practice 8 – Helping a New Worker",
+        questions: [
+          {
+            id: "p8-q1",
+            number: 1,
+            question: "My friend is sick, so I will cover her ______ today.",
+            questionVi: "Bạn tôi bị ốm, vì vậy hôm nay tôi sẽ làm thay ca làm việc của cô ấy.",
+            options: {
+              A: { text: "budget", vi: "ngân sách" },
+              B: { text: "shift", vi: "ca làm việc" },
+              C: { text: "recipe", vi: "công thức nấu ăn" },
+              D: { text: "volume", vi: "âm lượng" }
+            },
+            correctAnswer: "B",
+            completedEn: "My friend is sick, so I will cover her shift today.",
+            explanation: "Cụm từ cover someone's shift nghĩa là làm thay, trực thay ca làm việc của ai đó."
+          },
+          {
+            id: "p8-q2",
+            number: 2,
+            question: "Please ______ the check box on your computer.",
+            questionVi: "Vui lòng nhấp chuột vào ô đánh dấu trên máy tính của bạn.",
+            options: {
+              A: { text: "click on", vi: "nhấp chuột vào" },
+              B: { text: "turn down", vi: "giảm nhỏ" },
+              C: { text: "hire", vi: "thuê" },
+              D: { text: "appreciate", vi: "trân trọng" }
+            },
+            correctAnswer: "A",
+            completedEn: "Please click on the check box on your computer.",
+            explanation: "Thao tác trên máy tính để chọn ô đánh dấu (check box) là nhấp chuột vào (click on)."
+          },
+          {
+            id: "p8-q3",
+            number: 3,
+            question: "We have ten students but only eight pens. We need two ______ pens.",
+            questionVi: "Chúng ta có mười học sinh nhưng chỉ có tám chiếc bút. Chúng ta cần thêm hai chiếc bút nữa.",
+            options: {
+              A: { text: "monthly", vi: "hàng tháng" },
+              B: { text: "baked", vi: "được nướng" },
+              C: { text: "wrong", vi: "sai" },
+              D: { text: "extra", vi: "bổ sung, thêm" }
+            },
+            correctAnswer: "D",
+            completedEn: "We have ten students but only eight pens. We need two extra pens.",
+            explanation: "Có 10 học sinh mà mới có 8 bút nên cần bổ sung thêm (extra) 2 chiếc bút nữa."
+          }
+        ]
+      },
+      {
+        passageId: 9,
+        practiceId: "practice-9",
+        title: "Practice 9 – A Strange Sound at Night",
+        questions: [
+          {
+            id: "p9-q1",
+            number: 1,
+            question: "The ______ of the music is too high. I cannot sleep.",
+            questionVi: "Âm lượng của bản nhạc quá lớn. Tôi không thể ngủ được.",
+            options: {
+              A: { text: "budget", vi: "ngân sách" },
+              B: { text: "recipe", vi: "công thức nấu ăn" },
+              C: { text: "volume", vi: "âm lượng" },
+              D: { text: "shift", vi: "ca làm việc" }
+            },
+            correctAnswer: "C",
+            completedEn: "The volume of the music is too high. I cannot sleep.",
+            explanation: "Thứ của âm nhạc quá lớn (too high) khiến người nghe không ngủ được chính là âm lượng (volume)."
+          },
+          {
+            id: "p9-q2",
+            number: 2,
+            question: "Something is ______ my computer. It is not working.",
+            questionVi: "Có trục trặc gì đó với chiếc máy tính của tôi. Nó không hoạt động.",
+            options: {
+              A: { text: "wrong with", vi: "trục trặc, có vấn đề với" },
+              B: { text: "responsible for", vi: "chịu trách nhiệm về" },
+              C: { text: "on the right side of", vi: "ở phía bên phải của" },
+              D: { text: "ready for", vi: "sẵn sàng cho" }
+            },
+            correctAnswer: "A",
+            completedEn: "Something is wrong with my computer. It is not working.",
+            explanation: "Cấu trúc Something is wrong with... dùng để diễn tả thiết bị gặp sự cố, hỏng hóc."
+          },
+          {
+            id: "p9-q3",
+            number: 3,
+            question: "My manager asks me to write a ______ about the problem.",
+            questionVi: "Người quản lý yêu cầu tôi viết một bản báo cáo về sự cố này.",
+            options: {
+              A: { text: "stove", vi: "bếp nấu" },
+              B: { text: "report", vi: "báo cáo" },
+              C: { text: "clinic", vi: "phòng khám" },
+              D: { text: "check box", vi: "ô đánh dấu" }
+            },
+            correctAnswer: "B",
+            completedEn: "My manager asks me to write a report about the problem.",
+            explanation: "Động từ write (viết) về một vấn đề/sự cố đi kèm danh từ bản báo cáo (report)."
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       PHẦN 2: QUẢN LÝ TRẠNG THÁI & LOGIC TƯƠNG TÁC
+       ========================================================================== */
+    (function () {
+      'use strict';
+
+      const MC_STORAGE_KEY = 'vocab_context_mc_progress_v1';
+
+      function loadMcStorage() {
+        try {
+          const raw = localStorage.getItem(MC_STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveMcStorage() {
+        try {
+          const serialized = {};
+          PASSAGES.forEach(p => {
+            const mc = passageStates[p.id].mc;
+            serialized[p.id] = {
+              selected: mc.selected,
+              submitted: mc.submitted,
+              score: mc.score,
+              correctCount: mc.correctCount,
+              wrongCount: mc.wrongCount,
+              blankCount: mc.blankCount,
+              openExplanations: Array.from(mc.openExplanations),
+              openTranslations: Array.from(mc.openTranslations)
+            };
+          });
+          localStorage.setItem(MC_STORAGE_KEY, JSON.stringify(serialized));
+        } catch (e) {
+          // Bỏ qua nếu trình duyệt chặn storage
+        }
+      }
+
+      const savedMcAll = loadMcStorage();
+      const practiceByPassageId = new Map(VOCAB_PRACTICE_DATA.map(pr => [pr.passageId, pr]));
+
+      // Chuẩn hóa dữ liệu: gắn chỉ số vị trí từ vựng (vocabIndex: 0..N-1) cho từng bài đọc
+      const PASSAGES = PASSAGES_DATA.map(p => {
+        const vocabItems = [];
+        const paragraphs = p.paragraphs.map(para =>
+          para.map(seg => {
+            if (seg.v) {
+              const idx = vocabItems.length;
+              const item = { index: idx, en: seg.v, vi: seg.m };
+              vocabItems.push(item);
+              return { ...seg, idx };
+            }
+            return seg;
+          })
+        );
+        return {
+          ...p,
+          paragraphs,
+          vocabItems
+        };
+      });
+
+      // Tạo trạng thái riêng biệt cho từng bài đọc để chuyển bài/chuyển chế độ không mất dữ liệu
+      const passageStates = {};
+      PASSAGES.forEach(p => {
+        const savedMc = savedMcAll[p.id] || {};
+        passageStates[p.id] = {
+          // Phần 1: Đọc và ghi nhớ
+          flippedSet: new Set(),        // Các vị trí đang hiển thị nghĩa tiếng Việt
+          everLookedUpSet: new Set(),   // Các vị trí đã từng nhấn tra cứu (để thống kê & ôn tập)
+          lookupClicks: 0,              // Tổng số lượt nhấn tra cứu
+          showTranslation: false,       // Trạng thái mở/đóng khung bản dịch tiếng Việt
+
+          // Bài tập trắc nghiệm từ vựng (lưu riêng biệt theo từng Practice)
+          mc: {
+            selected: savedMc.selected && typeof savedMc.selected === 'object' ? savedMc.selected : {},
+            submitted: Boolean(savedMc.submitted),
+            score: Number(savedMc.score) || 0,
+            correctCount: Number(savedMc.correctCount) || 0,
+            wrongCount: Number(savedMc.wrongCount) || 0,
+            blankCount: Number(savedMc.blankCount) || 0,
+            openExplanations: new Set(Array.isArray(savedMc.openExplanations) ? savedMc.openExplanations : []),
+            openTranslations: new Set(Array.isArray(savedMc.openTranslations) ? savedMc.openTranslations : [])
+          },
+
+          // Phần 2: Luyện tập điền từ
+          answers: {},                  // { [vocabIdx]: "user input" }
+          submitted: false,             // Đã nộp bài hay chưa
+          results: {},                  // { [vocabIdx]: true | false }
+          wrongHistorySet: new Set()    // Lưu các từ từng điền sai để ôn lại
+        };
+      });
+
+      const appState = {
+        currentPassageId: PASSAGES[0].id,
+        mode: 'read' // 'read' | 'practice'
+      };
+
+      const dom = {
+        passageTabs: document.getElementById('passageTabs'),
+        passageNavStatus: document.getElementById('passageNavStatus'),
+        sidebar: document.getElementById('sidebar'),
+        resizer: document.getElementById('resizer'),
+        btnModeRead: document.getElementById('btnModeRead'),
+        btnModePractice: document.getElementById('btnModePractice'),
+        guideBox: document.getElementById('guideBox'),
+        guideToggle: document.getElementById('guideToggle'),
+        metaPassageIndex: document.getElementById('metaPassageIndex'),
+        metaPassageTitle: document.getElementById('metaPassageTitle'),
+        metaPassageTopic: document.getElementById('metaPassageTopic'),
+        sidebarStatsContainer: document.getElementById('sidebarStatsContainer'),
+        mainContentContainer: document.getElementById('mainContentContainer'),
+        footerInfo: document.getElementById('footerInfo'),
+        footerActions: document.getElementById('footerActions'),
+        toastBox: document.getElementById('toastBox')
+      };
+
+      function getCurrentPassage() {
+        return PASSAGES.find(p => p.id === appState.currentPassageId) || PASSAGES[0];
+      }
+
+      /* ---------- QUẢN LÝ PHÁT ÂM WEB SPEECH API (ƯU TIÊN NỮ IRELAND en-IE) ---------- */
+      const speechState = {
+        selectedVoice: null,
+        isIrishFemale: false,
+        voiceLabel: 'Đang kiểm tra giọng đọc...',
+        notifiedFallback: false
+      };
+
+      function resolvePreferredVoice() {
+        if (!('speechSynthesis' in window)) {
+          speechState.voiceLabel = 'Trình duyệt không hỗ trợ phát âm';
+          return;
+        }
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (voices.length === 0) return;
+
+        let voice = voices.find(v =>
+          /emily/i.test(v.name) && (/en-ie/i.test(v.lang) || /ireland/i.test(v.name))
+        );
+
+        if (!voice) {
+          voice = voices.find(v =>
+            /^en[-_]ie$/i.test(v.lang) && !/sean|connor|male/i.test(v.name)
+          );
+        }
+
+        if (!voice) {
+          voice = voices.find(v => /^en[-_]ie/i.test(v.lang) || /ireland/i.test(v.name));
+        }
+
+        if (voice) {
+          speechState.selectedVoice = voice;
+          speechState.isIrishFemale = true;
+          speechState.voiceLabel = `Giọng đọc: ${voice.name} (${voice.lang})`;
+        } else {
+          const fallbackVoice =
+            voices.find(v => /^en[-_]/i.test(v.lang) && /(female|zira|hazel|libby|sonia|samantha|victoria|google uk english female|aria|jenny)/i.test(v.name)) ||
+            voices.find(v => /^en[-_]/i.test(v.lang)) ||
+            voices[0];
+
+          speechState.selectedVoice = fallbackVoice || null;
+          speechState.isIrishFemale = false;
+          speechState.voiceLabel = fallbackVoice
+            ? `Không có giọng nữ Ireland · Dùng thay thế: ${fallbackVoice.name} (${fallbackVoice.lang})`
+            : 'Dùng giọng mặc định hệ thống (en-IE)';
+        }
+
+        const pillEl = document.getElementById('voiceStatusPill');
+        if (pillEl) {
+          pillEl.innerHTML = `<span class="voice-dot ${speechState.isIrishFemale ? '' : 'fallback'}"></span><span>${escapeHtml(speechState.voiceLabel)}</span>`;
+        }
+      }
+
+      if ('speechSynthesis' in window) {
+        resolvePreferredVoice();
+        window.speechSynthesis.addEventListener('voiceschanged', resolvePreferredVoice);
+      }
+
+      function speakEnglishPhrase(englishText) {
+        if (!('speechSynthesis' in window) || !englishText) {
+          showToast('Trình duyệt của bạn không hỗ trợ chức năng phát âm.');
+          return;
+        }
+
+        if (!speechState.selectedVoice) {
+          resolvePreferredVoice();
+        }
+
+        if (!speechState.isIrishFemale && !speechState.notifiedFallback) {
+          speechState.notifiedFallback = true;
+          showToast('Thiết bị chưa cài giọng nữ Ireland (en-IE), hệ thống tự động dùng giọng tiếng Anh thay thế.');
+        }
+
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(englishText);
+        utterance.lang = 'en-IE';
+        utterance.rate = 0.8;
+        utterance.pitch = 1.0;
+        utterance.volume = 1.0;
+
+        if (speechState.selectedVoice) {
+          utterance.voice = speechState.selectedVoice;
+        }
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      function getCurrentPState() {
+        return passageStates[appState.currentPassageId];
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeAnswer(str) {
+        if (!str) return '';
+        return String(str)
+          .toLowerCase()
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        dom.toastBox.textContent = message;
+        dom.toastBox.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          dom.toastBox.classList.remove('visible');
+        }, 2400);
+      }
+
+      /* ---------- RENDER THANH CHỌN BÀI ĐỌC ---------- */
+      function renderPassageTabs() {
+        dom.passageTabs.innerHTML = PASSAGES.map((p, i) => {
+          const isActive = p.id === appState.currentPassageId;
+          const pState = passageStates[p.id];
+          const isCompleted = pState.submitted && Object.values(pState.results).every(Boolean);
+          return `
+            <button
+              type="button"
+              class="passage-tab-btn ${isActive ? 'active' : ''}"
+              data-passage-id="${p.id}"
+              aria-pressed="${isActive}"
+            >
+              <span>BÀI ĐỌC ${i + 1}</span>
+              ${isCompleted ? '<span title="Đã hoàn thành xuất sắc">✓</span>' : ''}
+            </button>
+          `;
+        }).join('');
+
+        const passage = getCurrentPassage();
+        const pIndex = PASSAGES.findIndex(p => p.id === passage.id) + 1;
+        dom.passageNavStatus.innerHTML = `
+          <span>Đang học: <strong>Bài đọc ${pIndex}</strong> (${passage.vocabItems.length} từ vựng ngữ cảnh)</span>
+        `;
+      }
+
+      /* ---------- RENDER SIDEBAR BÊN TRÁI ---------- */
+      function renderSidebar() {
+        const passage = getCurrentPassage();
+        const pState = getCurrentPState();
+        const pIndex = PASSAGES.findIndex(p => p.id === passage.id) + 1;
+        const totalVocab = passage.vocabItems.length;
+
+        dom.metaPassageIndex.textContent = `BÀI ĐỌC ${pIndex} / ${PASSAGES.length}`;
+        dom.metaPassageTitle.textContent = passage.title;
+        dom.metaPassageTopic.textContent = passage.topic;
+
+        if (appState.mode === 'read') {
+          const lookedUpCount = pState.everLookedUpSet.size;
+          const unlookedCount = totalVocab - lookedUpCount;
+          const currentlyFlipped = pState.flippedSet.size;
+          const lookupRatio = totalVocab > 0 ? Math.round((lookedUpCount / totalVocab) * 100) : 0;
+
+          const lookedUpItems = Array.from(pState.everLookedUpSet)
+            .sort((a, b) => a - b)
+            .map(idx => passage.vocabItems[idx]);
+
+          dom.sidebarStatsContainer.innerHTML = `
+            <div>
+              <div class="progress-header">
+                <span class="progress-label">Tỷ lệ đã tra cứu nghĩa</span>
+                <span class="progress-percent">${lookupRatio}%</span>
+              </div>
+              <div class="progress-track" style="margin-top: 6px;">
+                <div class="progress-fill" style="width: ${lookupRatio}%;"></div>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-num">${totalVocab}</span>
+                <span class="stat-label">Tổng vị trí từ vựng</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num orange">${lookedUpCount}</span>
+                <span class="stat-label">Đã tra cứu nghĩa</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">${unlookedCount}</span>
+                <span class="stat-label">Chưa tra cứu nghĩa</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num purple">${pState.lookupClicks}</span>
+                <span class="stat-label">Số lượt tra cứu</span>
+              </div>
+            </div>
+
+            <div class="looked-up-box">
+              <div class="looked-up-header">
+                <span>Từ đã nhấn tra cứu (${lookedUpItems.length})</span>
+                <span style="font-weight:500;color:var(--text-sub);font-size:0.72rem;">Đang lật: ${currentlyFlipped}</span>
+              </div>
+              <div class="looked-up-tags">
+                ${
+                  lookedUpItems.length > 0
+                    ? lookedUpItems.map(item => `<span class="vocab-chip" title="${escapeHtml(item.vi)}">${escapeHtml(item.en)}</span>`).join('')
+                    : '<span class="empty-chip-text">Chưa có từ nào được nhấn tra cứu.</span>'
+                }
+              </div>
+            </div>
+          `;
+        } else {
+          let filledCount = 0;
+          let correctCount = 0;
+          let wrongCount = 0;
+
+          passage.vocabItems.forEach(item => {
+            const val = (pState.answers[item.index] || '').trim();
+            if (val.length > 0) filledCount++;
+            if (pState.submitted) {
+              if (pState.results[item.index]) correctCount++;
+              else wrongCount++;
+            }
+          });
+
+          const progressPercent = pState.submitted
+            ? Math.round((correctCount / totalVocab) * 100)
+            : Math.round((filledCount / totalVocab) * 100);
+
+          const wrongItems = Array.from(pState.wrongHistorySet)
+            .sort((a, b) => a - b)
+            .map(idx => passage.vocabItems[idx]);
+
+          dom.sidebarStatsContainer.innerHTML = `
+            <div>
+              <div class="progress-header">
+                <span class="progress-label">${pState.submitted ? 'Điểm chính xác' : 'Tiến độ điền từ'}</span>
+                <span class="progress-percent" style="color:${pState.submitted ? 'var(--green-dark)' : 'var(--accent-purple)'};">${progressPercent}%</span>
+              </div>
+              <div class="progress-track" style="margin-top: 6px;">
+                <div class="progress-fill" style="width: ${progressPercent}%; background-color:${pState.submitted ? 'var(--green-dark)' : 'var(--accent-purple)'};"></div>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-num">${totalVocab}</span>
+                <span class="stat-label">Tổng ô cần điền</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num purple">${filledCount}/${totalVocab}</span>
+                <span class="stat-label">Đã nhập đáp án</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num green">${pState.submitted ? correctCount : '—'}</span>
+                <span class="stat-label">Số câu đúng</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num red">${pState.submitted ? wrongCount : '—'}</span>
+                <span class="stat-label">Số câu sai</span>
+              </div>
+            </div>
+
+            <div class="looked-up-box">
+              <div class="looked-up-header">
+                <span>Từ cần ôn lại (${wrongItems.length})</span>
+              </div>
+              <div class="looked-up-tags">
+                ${
+                  wrongItems.length > 0
+                    ? wrongItems.map(item => `<span class="vocab-chip wrong-chip">${escapeHtml(item.en)}</span>`).join('')
+                    : '<span class="empty-chip-text">Chưa ghi nhận từ sai trong bài này.</span>'
+                }
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      /* ---------- RENDER PHẦN 1: ĐỌC VÀ GHI NHỚ TỪ VỰNG ---------- */
+      // Tách đoạn văn tiếng Anh thành các đơn vị <span class="align-unit" data-align-id="...">
+      // cho toàn bộ văn bản (kể cả từ thường lẫn từ in đậm) để Range API bôi chọn chính xác.
+      function buildAlignedEnglishParagraph(passage, para, pState) {
+        const alignments = passage.alignments || [];
+        let alignCursor = 0;
+        let html = '';
+
+        para.forEach(seg => {
+          const rawText = seg.t !== undefined ? seg.t : seg.v;
+          const isTargetVocab = seg.v !== undefined;
+
+          if (isTargetVocab) {
+            const isFlipped = pState.flippedSet.has(seg.idx);
+            const displayText = isFlipped ? seg.m : seg.v;
+            let matchedAlignId = '';
+
+            // Tìm alignId khớp với cụm từ vựng in đậm
+            for (let k = alignCursor; k < alignments.length; k++) {
+              if (alignments[k].en === seg.v) {
+                matchedAlignId = alignments[k].id;
+                alignCursor = k + 1;
+                break;
+              }
+            }
+
+            html += `<span
+              role="button"
+              tabindex="0"
+              class="align-unit vocab-default ${isFlipped ? 'vocab-flipped' : ''}"
+              data-vocab-idx="${seg.idx}"
+              ${matchedAlignId ? `data-align-id="${matchedAlignId}"` : ''}
+              aria-pressed="${isFlipped}"
+              title="${isFlipped ? 'Nhấn để nghe phát âm & quay lại tiếng Anh' : 'Nhấn để nghe phát âm & xem nghĩa tiếng Việt'}"
+            >${escapeHtml(displayText)}</span>`;
+            return;
+          }
+
+          // Đối với đoạn văn bản thường: lần lượt khớp từng cụm trong alignments theo thứ tự
+          let remaining = rawText;
+          while (remaining.length > 0) {
+            if (alignCursor < alignments.length) {
+              const unit = alignments[alignCursor];
+              const foundPos = remaining.indexOf(unit.en);
+              if (foundPos !== -1) {
+                if (foundPos > 0) {
+                  html += escapeHtml(remaining.slice(0, foundPos));
+                }
+                html += `<span class="align-unit" data-align-id="${unit.id}">${escapeHtml(unit.en)}</span>`;
+                remaining = remaining.slice(foundPos + unit.en.length);
+                alignCursor++;
+                continue;
+              }
+            }
+            html += escapeHtml(remaining);
+            remaining = '';
+          }
+        });
+
+        return html;
+      }
+
+      function clearSelectionHighlights(scopeEl) {
+        if (!scopeEl) return;
+        scopeEl.querySelectorAll('.selection-highlight').forEach(node => {
+          node.classList.remove('selection-highlight');
+        });
+      }
+
+      function syncTranslationSelection(readingBodyEl, translationBodyEl) {
+        if (!readingBodyEl || !translationBodyEl) return;
+        const selection = window.getSelection();
+
+        if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
+          clearSelectionHighlights(translationBodyEl);
+          return;
+        }
+
+        const range = selection.getRangeAt(0);
+        const selectedStr = selection.toString().trim();
+        if (!selectedStr || !readingBodyEl.contains(range.commonAncestorContainer)) {
+          clearSelectionHighlights(translationBodyEl);
+          return;
+        }
+
+        // Thu thập tất cả data-align-id nằm trong vùng Range người dùng đã bôi chọn
+        const alignIds = new Set();
+        const allEnUnits = readingBodyEl.querySelectorAll('.align-unit[data-align-id]');
+        allEnUnits.forEach(unitEl => {
+          try {
+            if (range.intersectsNode(unitEl)) {
+              // Kiểm tra xem vùng chọn có thực sự chạm vào ký tự bên trong node hay chỉ chạm mép
+              const unitRange = document.createRange();
+              unitRange.selectNodeContents(unitEl);
+              const startsBeforeEnd = range.compareBoundaryPoints(Range.START_TO_END, unitRange) > 0;
+              const endsAfterStart = range.compareBoundaryPoints(Range.END_TO_START, unitRange) < 0;
+              if (startsBeforeEnd && endsAfterStart) {
+                alignIds.add(unitEl.dataset.alignId);
+              }
+            }
+          } catch (err) {
+            // Fallback an toàn cho trình duyệt cũ
+            if (selection.containsNode(unitEl, true)) {
+              alignIds.add(unitEl.dataset.alignId);
+            }
+          }
+        });
+
+        // Cập nhật highlight tương ứng trên bản dịch tiếng Việt
+        clearSelectionHighlights(translationBodyEl);
+        alignIds.forEach(id => {
+          translationBodyEl.querySelectorAll(`[data-align-id="${id}"]`).forEach(viNode => {
+            viNode.classList.add('selection-highlight');
+          });
+        });
+      }
+
+      function renderReadView() {
+        const passage = getCurrentPassage();
+        const pState = getCurrentPState();
+        const pIndex = PASSAGES.findIndex(p => p.id === passage.id) + 1;
+
+        const paragraphsHtml = passage.paragraphs.map(para => {
+          return `<p>${buildAlignedEnglishParagraph(passage, para, pState)}</p>`;
+        }).join('');
+
+        // Dựng nội dung bản dịch tiếng Việt với data-align-id đồng bộ toàn bài
+        const viParagraphsHtml = (passage.viParagraphs || []).map(para => {
+          const lineHtml = para.map(seg => {
+            if (!seg.a) {
+              return escapeHtml(seg.t);
+            }
+            return `<span class="align-unit ${seg.b ? 'vi-target-bold' : ''}" data-align-id="${seg.a}">${escapeHtml(seg.t)}</span>`;
+          }).join('');
+          return `<p>${lineHtml}</p>`;
+        }).join('');
+
+        // Dựng khung Bài tập trắc nghiệm từ vựng (Vocabulary Practice) tương ứng với ID bài đọc
+        const practiceObj = practiceByPassageId.get(passage.id);
+        const mcState = pState.mc;
+        let vocabPracticeHtml = '';
+
+        if (practiceObj) {
+          const totalQ = practiceObj.questions.length;
+          const answeredCount = practiceObj.questions.filter(q => Boolean(mcState.selected[q.id])).length;
+          const pct = totalQ > 0 ? ((mcState.correctCount / totalQ) * 100).toFixed(1).replace('.', ',') : '0,0';
+
+          const questionsHtml = practiceObj.questions.map(q => {
+            const chosenKey = mcState.selected[q.id] || '';
+            const isSubmitted = mcState.submitted;
+            const isExpOpen = mcState.openExplanations.has(q.id);
+            const isTransOpen = mcState.openTranslations.has(q.id);
+
+            const optionsHtml = ['A', 'B', 'C', 'D'].map(optKey => {
+              const opt = q.options[optKey];
+              const isSelected = chosenKey === optKey;
+              const isCorrectOpt = q.correctAnswer === optKey;
+              const userAnsweredCorrectly = chosenKey === q.correctAnswer;
+              const userDidNotAnswer = !chosenKey;
+
+              let optClass = '';
+              let statusIconHtml = '';
+
+              if (!isSubmitted) {
+                if (isSelected) optClass = 'is-selected';
+              } else {
+                optClass = 'is-locked';
+                if (userAnsweredCorrectly) {
+                  // Trường hợp 1: Học viên chọn đúng đáp án -> Chỉ phương án chọn có nền xanh lá + dấu ✓
+                  if (isSelected && isCorrectOpt) {
+                    optClass += ' is-correct';
+                    statusIconHtml = '<span class="vp-status-icon ok" aria-label="Đáp án đúng">✓</span>';
+                  }
+                } else if (userDidNotAnswer) {
+                  // Trường hợp 3: Không chọn đáp án -> Khung chứa phương án đúng nền đỏ nhạt, viền đỏ, chữ đỏ đậm + dấu ✕, không tick radio
+                  if (isCorrectOpt) {
+                    optClass += ' is-wrong';
+                    statusIconHtml = '<span class="vp-status-icon err" aria-label="Chưa trả lời">✕</span>';
+                  }
+                } else {
+                  // Trường hợp 2: Chọn sai đáp án -> Chỉ phương án học viên đã chọn có nền đỏ nhạt, viền đỏ, chữ đỏ đậm + dấu ✕; các phương án còn lại giữ nền trắng viền xám
+                  if (isSelected && !isCorrectOpt) {
+                    optClass += ' is-wrong';
+                    statusIconHtml = '<span class="vp-status-icon err" aria-label="Đáp án sai">✕</span>';
+                  }
+                }
+              }
+
+              const inputId = `${practiceObj.practiceId}-${q.id}-${optKey}`;
+              const inputName = `${practiceObj.practiceId}-${q.id}`;
+
+              return `
+                <label class="vp-option-label ${optClass}" for="${inputId}">
+                  <span class="vp-option-left">
+                    <input
+                      type="radio"
+                      class="vp-option-radio"
+                      id="${inputId}"
+                      name="${inputName}"
+                      value="${optKey}"
+                      data-vp-qid="${q.id}"
+                      ${isSelected ? 'checked' : ''}
+                      ${isSubmitted ? 'disabled' : ''}
+                    />
+                    <span class="vp-option-content">
+                      <span>(${optKey}) ${escapeHtml(opt.text)}</span>
+                      ${isSubmitted && isTransOpen ? `<span class="vp-option-vi">${escapeHtml(opt.vi)}</span>` : ''}
+                    </span>
+                  </span>
+                  ${statusIconHtml}
+                </label>
+              `;
+            }).join('');
+
+            const otherOptionKeys = ['A', 'B', 'C', 'D'].filter(k => k !== q.correctAnswer);
+            const correctOptObj = q.options[q.correctAnswer];
+            const isUnansweredAfterSubmit = isSubmitted && !chosenKey;
+
+            return `
+              <div class="vp-question-block" data-vp-block="${q.id}">
+                <div class="vp-q-text">${q.number}. ${escapeHtml(q.question)}</div>
+                ${isSubmitted && isTransOpen ? `<div class="vp-q-vi">${escapeHtml(q.questionVi)}</div>` : ''}
+
+                <div class="vp-options-grid">
+                  ${optionsHtml}
+                </div>
+
+                ${
+                  isUnansweredAfterSubmit
+                    ? `<div class="vp-unanswered-note">Chưa trả lời</div>`
+                    : ''
+                }
+
+                ${
+                  isSubmitted
+                    ? `<div class="vp-post-tools">
+                        <button type="button" class="vp-mini-btn ${isExpOpen ? 'active' : ''}" data-vp-action="toggle-exp" data-vp-qid="${q.id}">
+                          <span>Giải thích đáp án ${isExpOpen ? '︿' : '﹀'}</span>
+                        </button>
+                        <button type="button" class="vp-mini-btn ${isTransOpen ? 'active' : ''}" data-vp-action="toggle-trans" data-vp-qid="${q.id}">
+                          <span>${isTransOpen ? 'Ẩn dịch' : 'Dịch'}</span>
+                        </button>
+                      </div>`
+                    : ''
+                }
+
+                ${
+                  isSubmitted && isExpOpen
+                    ? `<div class="vp-explanation-box">
+                        <div><strong>Đáp án đúng:</strong> ${q.correctAnswer}. ${escapeHtml(correctOptObj.text)}</div>
+                        <div><strong>Nghĩa:</strong> ${escapeHtml(correctOptObj.vi)}.</div>
+                        <div><strong>Câu hoàn chỉnh:</strong> ${escapeHtml(q.completedEn)}</div>
+                        <div><strong>Dịch:</strong> ${escapeHtml(q.questionVi)}</div>
+                        <div><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>
+                        <div>
+                          <strong>Các phương án còn lại:</strong>
+                          <ul class="vp-exp-other-list">
+                            ${otherOptionKeys.map(k => `<li>${k}. ${escapeHtml(q.options[k].text)}: ${escapeHtml(q.options[k].vi)}.</li>`).join('')}
+                          </ul>
+                        </div>
+                      </div>`
+                    : ''
+                }
+              </div>
+            `;
+          }).join('');
+
+          vocabPracticeHtml = `
+            <section class="vocab-practice-card" id="vocabPracticeSection" aria-label="Bài tập trắc nghiệm từ vựng">
+              <div class="vp-header">
+                <div class="vp-title-group">
+                  <h3 class="vp-title">VOCABULARY PRACTICE</h3>
+                  <p class="vp-subtitle">Choose the correct answer to complete each sentence.</p>
+                </div>
+                <span class="vp-progress-pill" id="vpProgressPill">Đã trả lời: ${answeredCount}/${totalQ}</span>
+              </div>
+
+              <div class="vp-questions-list">
+                ${questionsHtml}
+              </div>
+
+              <div class="vp-actions-bar">
+                <button type="button" class="btn btn-primary" id="btnSubmitVocabPractice" ${mcState.submitted ? 'disabled' : ''}>
+                  NỘP VÀ CHẤM ĐIỂM
+                </button>
+                <button type="button" class="btn" id="btnResetVocabPractice">
+                  LÀM LẠI
+                </button>
+              </div>
+
+              ${
+                mcState.submitted
+                  ? `<div class="vp-result-box" role="status">
+                      <span class="vp-result-main">KẾT QUẢ: ${mcState.correctCount}/${totalQ} câu đúng (${pct}%)</span>
+                      <span class="vp-result-detail">Đúng: ${mcState.correctCount} · Sai: ${mcState.wrongCount} · Bỏ trống: ${mcState.blankCount}</span>
+                    </div>`
+                  : ''
+              }
+            </section>
+          `;
+        }
+
+        dom.mainContentContainer.innerHTML = `
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <h2 class="section-heading">PHẦN 1 · ĐỌC VÀ GHI NHỚ TỪ VỰNG</h2>
+              <span class="section-meta">Nhấn từ in đậm để nghe phát âm &amp; lật nghĩa · Bôi chọn văn bản để đối chiếu Anh – Việt</span>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" class="btn" id="btnShowAllMeanings">Hiện tất cả nghĩa</button>
+              <button type="button" class="btn" id="btnHideAllMeanings">Ẩn tất cả nghĩa</button>
+              <button type="button" class="btn" id="btnRestartRead">Đọc lại từ đầu</button>
+              <button type="button" class="btn btn-purple" id="btnGoToPractice">Chuyển sang luyện tập →</button>
+            </div>
+          </div>
+
+          <div id="readModeSyncScope">
+            <article class="reading-card">
+              <div class="reading-header">
+                <span class="reading-kicker">READING PASSAGE ${pIndex}</span>
+                <h3 class="reading-title">${escapeHtml(passage.title)}</h3>
+                <p class="reading-hint">
+                  Nhấn vào từ hoặc cụm từ in đậm để nghe phát âm (0.8x) và lật nghĩa tiếng Việt; kéo bôi chọn bất kỳ đoạn văn bản nào để highlight đồng bộ với bản dịch.
+                </p>
+              </div>
+              <div class="reading-body" id="readingBodyInteractive">
+                ${paragraphsHtml}
+              </div>
+            </article>
+
+            <!-- Thanh nút Dịch bài đọc ngay bên dưới khung bài đọc tiếng Anh -->
+            <div class="translation-action-bar">
+              <button
+                type="button"
+                class="btn-translate-toggle ${pState.showTranslation ? 'is-open' : ''}"
+                id="btnToggleTranslation"
+                aria-expanded="${pState.showTranslation}"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 8 6 6"></path>
+                  <path d="m4 14 6-6 2-3"></path>
+                  <path d="M2 5h12"></path>
+                  <path d="M7 2h1"></path>
+                  <path d="m22 22-5-10-5 10"></path>
+                  <path d="M14 18h6"></path>
+                </svg>
+                <span id="btnToggleTranslationLabel">${pState.showTranslation ? 'Ẩn bản dịch' : 'Dịch bài đọc'}</span>
+              </button>
+
+              <div class="voice-status-pill" id="voiceStatusPill" title="Cấu hình giọng đọc Web Speech API">
+                <span class="voice-dot ${speechState.isIrishFemale ? '' : 'fallback'}"></span>
+                <span>${escapeHtml(speechState.voiceLabel)}</span>
+              </div>
+            </div>
+
+            <!-- Khung Bản dịch tiếng Việt (mặc định ẩn, mở rộng mượt mà) -->
+            <div class="translation-collapse ${pState.showTranslation ? 'is-open' : ''}" id="translationCollapse">
+              <div class="translation-collapse-inner">
+                <article class="translation-card" aria-label="Bản dịch tiếng Việt">
+                  <div class="reading-header">
+                    <span class="reading-kicker">VIETNAMESE TRANSLATION · PASSAGE ${pIndex}</span>
+                    <h3 class="reading-title">BẢN DỊCH TIẾNG VIỆT</h3>
+                    <p class="reading-hint">
+                      Bôi chọn từ, cụm từ hoặc cả câu ở bài đọc tiếng Anh phía trên để tự động highlight phần nghĩa tương ứng bên dưới.
+                    </p>
+                  </div>
+                  <div class="reading-body" id="translationBodyInteractive">
+                    ${viParagraphsHtml}
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Khung Bài tập trắc nghiệm từ vựng (Vocabulary Practice) ngay bên dưới -->
+            ${vocabPracticeHtml}
+          </div>
+        `;
+
+        const readingBody = document.getElementById('readingBodyInteractive');
+        const translationBody = document.getElementById('translationBodyInteractive');
+
+        // Phân biệt thao tác nhấn chuột/chạm thông thường vs thao tác kéo bôi chọn văn bản
+        let pointerDownPos = null;
+        let isDragSelecting = false;
+
+        readingBody.addEventListener('pointerdown', e => {
+          pointerDownPos = { x: e.clientX, y: e.clientY };
+          isDragSelecting = false;
+        });
+
+        readingBody.addEventListener('pointermove', e => {
+          if (!pointerDownPos) return;
+          const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+          if (dist > 5) {
+            isDragSelecting = true;
+          }
+        });
+
+        const handlePointerRelease = () => {
+          pointerDownPos = null;
+          // Đợi trình duyệt hoàn tất cập nhật Selection sau khi nhả chuột/chạm
+          requestAnimationFrame(() => {
+            syncTranslationSelection(readingBody, translationBody);
+          });
+        };
+
+        readingBody.addEventListener('pointerup', handlePointerRelease);
+        readingBody.addEventListener('mouseup', handlePointerRelease);
+
+        // Hỗ trợ bôi chọn bằng bàn phím hoặc kéo tay cầm chọn chữ trên điện thoại
+        document.onselectionchange = () => {
+          if (appState.mode !== 'read') return;
+          syncTranslationSelection(readingBody, translationBody);
+        };
+
+        // Nhấn thông thường vào từ in đậm: Chỉ lật từ & phát âm (tuyệt đối không kích hoạt khi đang bôi chọn)
+        readingBody.addEventListener('click', e => {
+          const sel = window.getSelection();
+          const hasTextSelection = sel && !sel.isCollapsed && sel.toString().trim().length > 0;
+          if (isDragSelecting || hasTextSelection) {
+            isDragSelecting = false;
+            return;
+          }
+
+          const target = e.target.closest('.vocab-default');
+          if (!target) return;
+
+          const vocabIdx = Number(target.dataset.vocabIdx);
+          const item = passage.vocabItems[vocabIdx];
+          if (item) {
+            speakEnglishPhrase(item.en);
+          }
+          toggleSingleVocab(vocabIdx, target);
+        });
+
+        readingBody.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            const target = e.target.closest('.vocab-default');
+            if (!target) return;
+            e.preventDefault();
+            const vocabIdx = Number(target.dataset.vocabIdx);
+            const item = passage.vocabItems[vocabIdx];
+            if (item) {
+              speakEnglishPhrase(item.en);
+            }
+            toggleSingleVocab(vocabIdx, target);
+          }
+        });
+
+        // Nút Dịch bài đọc / Ẩn bản dịch
+        const btnToggleTranslation = document.getElementById('btnToggleTranslation');
+        const btnToggleTranslationLabel = document.getElementById('btnToggleTranslationLabel');
+        const translationCollapse = document.getElementById('translationCollapse');
+
+        btnToggleTranslation.addEventListener('click', () => {
+          pState.showTranslation = !pState.showTranslation;
+          btnToggleTranslation.classList.toggle('is-open', pState.showTranslation);
+          btnToggleTranslation.setAttribute('aria-expanded', String(pState.showTranslation));
+          btnToggleTranslationLabel.textContent = pState.showTranslation ? 'Ẩn bản dịch' : 'Dịch bài đọc';
+          translationCollapse.classList.toggle('is-open', pState.showTranslation);
+          if (pState.showTranslation) {
+            syncTranslationSelection(readingBody, translationBody);
+          }
+        });
+
+        // Các nút chức năng hỗ trợ Phần 1
+        document.getElementById('btnShowAllMeanings').addEventListener('click', () => {
+          passage.vocabItems.forEach(item => {
+            pState.flippedSet.add(item.index);
+            pState.everLookedUpSet.add(item.index);
+          });
+          renderReadView();
+          renderSidebar();
+          renderFooter();
+        });
+
+        document.getElementById('btnHideAllMeanings').addEventListener('click', () => {
+          pState.flippedSet.clear();
+          renderReadView();
+          renderSidebar();
+          renderFooter();
+        });
+
+        document.getElementById('btnRestartRead').addEventListener('click', () => {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+          }
+          const sel = window.getSelection();
+          if (sel) sel.removeAllRanges();
+          pState.flippedSet.clear();
+          pState.everLookedUpSet.clear();
+          pState.lookupClicks = 0;
+          renderReadView();
+          renderSidebar();
+          renderFooter();
+          showToast('Đã đưa bài đọc về trạng thái mặc định.');
+        });
+
+        document.getElementById('btnGoToPractice').addEventListener('click', () => {
+          switchMode('practice');
+        });
+
+        // Sự kiện tương tác cho Bài tập trắc nghiệm từ vựng (Vocabulary Practice)
+        const vpSection = document.getElementById('vocabPracticeSection');
+        if (vpSection && practiceObj) {
+          vpSection.addEventListener('change', e => {
+            const radio = e.target.closest('.vp-option-radio');
+            if (!radio || mcState.submitted) return;
+            const qId = radio.dataset.vpQid;
+            mcState.selected[qId] = radio.value;
+            saveMcStorage();
+
+            // Cập nhật giao diện lựa chọn và tiến độ trả lời mà không làm mất vị trí cuộn
+            const block = vpSection.querySelector(`[data-vp-block="${qId}"]`);
+            if (block) {
+              block.querySelectorAll('.vp-option-label').forEach(lbl => lbl.classList.remove('is-selected'));
+              const activeLbl = radio.closest('.vp-option-label');
+              if (activeLbl) activeLbl.classList.add('is-selected');
+            }
+            const answeredNow = practiceObj.questions.filter(q => Boolean(mcState.selected[q.id])).length;
+            const pill = document.getElementById('vpProgressPill');
+            if (pill) {
+              pill.textContent = `Đã trả lời: ${answeredNow}/${practiceObj.questions.length}`;
+            }
+          });
+
+          vpSection.addEventListener('click', e => {
+            const actionBtn = e.target.closest('[data-vp-action]');
+            if (!actionBtn) return;
+            const action = actionBtn.dataset.vpAction;
+            const qId = actionBtn.dataset.vpQid;
+
+            if (action === 'toggle-exp') {
+              if (mcState.openExplanations.has(qId)) {
+                mcState.openExplanations.delete(qId);
+              } else {
+                mcState.openExplanations.add(qId);
+              }
+              saveMcStorage();
+              renderReadView();
+            } else if (action === 'toggle-trans') {
+              if (mcState.openTranslations.has(qId)) {
+                mcState.openTranslations.delete(qId);
+              } else {
+                mcState.openTranslations.add(qId);
+              }
+              saveMcStorage();
+              renderReadView();
+            }
+          });
+
+          document.getElementById('btnSubmitVocabPractice').addEventListener('click', () => {
+            if (mcState.submitted) return;
+            let correctCount = 0;
+            let wrongCount = 0;
+            let blankCount = 0;
+
+            practiceObj.questions.forEach(q => {
+              const chosen = mcState.selected[q.id];
+              if (!chosen) {
+                blankCount++;
+              } else if (chosen === q.correctAnswer) {
+                correctCount++;
+              } else {
+                wrongCount++;
+              }
+            });
+
+            mcState.submitted = true;
+            mcState.score = correctCount;
+            mcState.correctCount = correctCount;
+            mcState.wrongCount = wrongCount;
+            mcState.blankCount = blankCount;
+            saveMcStorage();
+            renderReadView();
+            showToast(`Đã chấm điểm trắc nghiệm: ${correctCount}/${practiceObj.questions.length} câu đúng.`);
+          });
+
+          document.getElementById('btnResetVocabPractice').addEventListener('click', () => {
+            mcState.selected = {};
+            mcState.submitted = false;
+            mcState.score = 0;
+            mcState.correctCount = 0;
+            mcState.wrongCount = 0;
+            mcState.blankCount = 0;
+            mcState.openExplanations.clear();
+            mcState.openTranslations.clear();
+            saveMcStorage();
+            renderReadView();
+            showToast('Đã đặt lại bài tập trắc nghiệm của bài đọc này.');
+          });
+        }
+      }
+
+      /* ---------- LẬT NGHĨA ĐỘC LẬP TỪNG TỪ VỰNG ---------- */
+      function toggleSingleVocab(vocabIdx, targetEl) {
+        const passage = getCurrentPassage();
+        const pState = getCurrentPState();
+        const item = passage.vocabItems[vocabIdx];
+        if (!item) return;
+
+        const willFlip = !pState.flippedSet.has(vocabIdx);
+        if (willFlip) {
+          pState.flippedSet.add(vocabIdx);
+          pState.everLookedUpSet.add(vocabIdx);
+          pState.lookupClicks += 1;
+        } else {
+          pState.flippedSet.delete(vocabIdx);
+        }
+
+        if (targetEl) {
+          targetEl.textContent = willFlip ? item.vi : item.en;
+          targetEl.classList.toggle('vocab-flipped', willFlip);
+          targetEl.setAttribute('aria-pressed', String(willFlip));
+          targetEl.title = willFlip
+            ? 'Nhấn để nghe phát âm & quay lại tiếng Anh'
+            : 'Nhấn để nghe phát âm & xem nghĩa tiếng Việt';
+        }
+
+        renderSidebar();
+        renderFooter();
+      }
+
+      /* ---------- RENDER PHẦN 2: LUYỆN TẬP ĐIỀN TỪ VỰNG ---------- */
+      function getBlankInputWidthCh(placeholderText, valueText) {
+        const len = Math.max((placeholderText || '').length, (valueText || '').length, 6);
+        return `${len + 2}ch`;
+      }
+
+      function renderPracticeView() {
+        const passage = getCurrentPassage();
+        const pState = getCurrentPState();
+        const pIndex = PASSAGES.findIndex(p => p.id === passage.id) + 1;
+        const totalVocab = passage.vocabItems.length;
+
+        const practiceParagraphsHtml = passage.paragraphs.map(para => {
+          const lineHtml = para.map(seg => {
+            if (seg.t !== undefined) {
+              return escapeHtml(seg.t);
+            }
+            const idx = seg.idx;
+            const userVal = pState.answers[idx] || '';
+            const isSubmitted = pState.submitted;
+            const isCorrect = isSubmitted ? Boolean(pState.results[idx]) : false;
+            const statusClass = isSubmitted ? (isCorrect ? 'is-correct' : 'is-wrong') : '';
+            const widthStyle = getBlankInputWidthCh(seg.m, userVal);
+
+            return `<span class="blank-wrapper"><input
+              type="text"
+              class="blank-input ${statusClass}"
+              data-blank-idx="${idx}"
+              value="${escapeHtml(userVal)}"
+              placeholder="${escapeHtml(seg.m)}"
+              style="width: ${widthStyle};"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              aria-label="Điền từ tiếng Anh cho nghĩa: ${escapeHtml(seg.m)}"
+              ${isSubmitted ? 'readonly' : ''}
+            />${isSubmitted && !isCorrect ? `<span class="blank-correction" title="Đáp án đúng">${escapeHtml(seg.v)}</span>` : ''}</span>`;
+          }).join('');
+          return `<p>${lineHtml}</p>`;
+        }).join('');
+
+        let resultBannerHtml = '';
+        if (pState.submitted) {
+          let correctCount = 0;
+          const wrongList = [];
+          passage.vocabItems.forEach(item => {
+            if (pState.results[item.index]) {
+              correctCount++;
+            } else {
+              wrongList.push({
+                item,
+                userAns: (pState.answers[item.index] || '').trim()
+              });
+            }
+          });
+          const scorePercent = totalVocab > 0 ? Math.round((correctCount / totalVocab) * 100) : 0;
+
+          resultBannerHtml = `
+            <div class="result-banner" role="status">
+              <div class="result-banner-top">
+                <div class="result-score-title">
+                  Kết quả luyện tập điền từ: ${correctCount}/${totalVocab} vị trí chính xác
+                </div>
+                <span class="result-score-badge">Điểm số: ${scorePercent}%</span>
+              </div>
+              ${
+                wrongList.length > 0
+                  ? `<div class="wrong-review-list">
+                      ${wrongList.map(w => `
+                        <div class="wrong-review-item">
+                          <span>Nghĩa gợi ý: <strong>${escapeHtml(w.item.vi)}</strong></span>
+                          <span>Bạn nhập: <strong style="color:var(--red-dark);">${w.userAns ? escapeHtml(w.userAns) : '(bỏ trống)'}</strong> → Đáp án đúng: <strong style="color:var(--green-dark);">${escapeHtml(w.item.en)}</strong></span>
+                        </div>
+                      `).join('')}
+                    </div>`
+                  : `<div style="font-size:0.88rem;color:var(--green-dark);font-weight:600;">Xuất sắc! Bạn đã điền chính xác toàn bộ từ vựng của bài đọc này.</div>`
+              }
+            </div>
+          `;
+        }
+
+        dom.mainContentContainer.innerHTML = `
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <h2 class="section-heading">PHẦN 2 · LUYỆN TẬP ĐIỀN TỪ VỰNG</h2>
+              <span class="section-meta">Dựa vào nghĩa tiếng Việt gợi ý và ngữ cảnh để điền từ tiếng Anh</span>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" class="btn" id="btnBackToRead">← Quay lại đọc bài</button>
+              <button type="button" class="btn" id="btnResetPractice">Làm lại bài điền từ</button>
+              <button type="button" class="btn btn-purple" id="btnSubmitPractice" ${pState.submitted ? 'disabled' : ''}>Nộp bài &amp; Chấm điểm</button>
+            </div>
+          </div>
+
+          <article class="reading-card">
+            <div class="reading-header">
+              <span class="reading-kicker">FILL IN THE BLANKS · PASSAGE ${pIndex}</span>
+              <h3 class="reading-title">${escapeHtml(passage.title)}</h3>
+              <p class="reading-hint">
+                Nhập từ hoặc cụm từ tiếng Anh tương ứng vào từng khung trắng (nhấn <strong>Enter</strong> để chuyển nhanh sang ô tiếp theo).
+              </p>
+            </div>
+            <div class="reading-body" id="practiceBodyInteractive">
+              ${practiceParagraphsHtml}
+            </div>
+            ${resultBannerHtml}
+          </article>
+        `;
+
+        const practiceBody = document.getElementById('practiceBodyInteractive');
+        practiceBody.addEventListener('input', e => {
+          const inputEl = e.target.closest('.blank-input');
+          if (!inputEl || pState.submitted) return;
+          const idx = Number(inputEl.dataset.blankIdx);
+          pState.answers[idx] = inputEl.value;
+          inputEl.style.width = getBlankInputWidthCh(inputEl.placeholder, inputEl.value);
+          renderSidebar();
+          renderFooter();
+        });
+
+        practiceBody.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            const inputEl = e.target.closest('.blank-input');
+            if (!inputEl) return;
+            e.preventDefault();
+            const allInputs = Array.from(practiceBody.querySelectorAll('.blank-input'));
+            const pos = allInputs.indexOf(inputEl);
+            if (pos !== -1 && pos < allInputs.length - 1) {
+              allInputs[pos + 1].focus();
+            } else if (!pState.submitted) {
+              document.getElementById('btnSubmitPractice').click();
+            }
+          }
+        });
+
+        document.getElementById('btnBackToRead').addEventListener('click', () => {
+          switchMode('read');
+        });
+
+        document.getElementById('btnSubmitPractice').addEventListener('click', () => {
+          if (pState.submitted) return;
+          let correctCount = 0;
+          passage.vocabItems.forEach(item => {
+            const userClean = normalizeAnswer(pState.answers[item.index] || '');
+            const expectedClean = normalizeAnswer(item.en);
+            const isRight = userClean === expectedClean;
+            pState.results[item.index] = isRight;
+            if (isRight) {
+              correctCount++;
+            } else {
+              pState.wrongHistorySet.add(item.index);
+            }
+          });
+          pState.submitted = true;
+          renderPassageTabs();
+          renderSidebar();
+          renderPracticeView();
+          renderFooter();
+          showToast(`Đã chấm bài điền từ: ${correctCount}/${totalVocab} câu đúng.`);
+        });
+
+        document.getElementById('btnResetPractice').addEventListener('click', () => {
+          pState.answers = {};
+          pState.submitted = false;
+          pState.results = {};
+          renderPassageTabs();
+          renderSidebar();
+          renderPracticeView();
+          renderFooter();
+          showToast('Đã xóa bài làm điền từ để bạn luyện tập lại.');
+        });
+      }
+
+      /* ---------- RENDER FOOTER ---------- */
+      function renderFooter() {
+        const passage = getCurrentPassage();
+        const pState = getCurrentPState();
+        const pIndex = PASSAGES.findIndex(p => p.id === passage.id) + 1;
+        const totalVocab = passage.vocabItems.length;
+
+        if (appState.mode === 'read') {
+          const lookedUp = pState.everLookedUpSet.size;
+          const flippedNow = pState.flippedSet.size;
+          dom.footerInfo.innerHTML = `
+            <span>Bài đọc <strong>${pIndex}/${PASSAGES.length}</strong>: <strong>${escapeHtml(passage.title)}</strong></span>
+            <span>·</span>
+            <span>Đã tra cứu <strong>${lookedUp}/${totalVocab}</strong> từ (Đang lật: ${flippedNow})</span>
+          `;
+          dom.footerActions.innerHTML = `
+            <button type="button" class="btn btn-purple" id="footerBtnSwitchPractice">Chuyển sang luyện tập điền từ →</button>
+          `;
+          document.getElementById('footerBtnSwitchPractice').addEventListener('click', () => switchMode('practice'));
+        } else {
+          const filledCount = passage.vocabItems.filter(item => (pState.answers[item.index] || '').trim().length > 0).length;
+          dom.footerInfo.innerHTML = `
+            <span>Bài đọc <strong>${pIndex}/${PASSAGES.length}</strong>: <strong>${escapeHtml(passage.title)}</strong></span>
+            <span>·</span>
+            <span>Đã điền <strong>${filledCount}/${totalVocab}</strong> ô</span>
+          `;
+          dom.footerActions.innerHTML = `
+            <button type="button" class="btn" id="footerBtnSwitchRead">← Quay lại đọc &amp; ghi nhớ</button>
+          `;
+          document.getElementById('footerBtnSwitchRead').addEventListener('click', () => switchMode('read'));
+        }
+      }
+
+      /* ---------- CHUYỂN BÀI ĐỌC & CHUYỂN CHẾ ĐỘ ---------- */
+      function switchPassage(passageId) {
+        if (appState.currentPassageId === passageId) return;
+        appState.currentPassageId = passageId;
+        renderAll();
+      }
+
+      function switchMode(mode) {
+        if (appState.mode === mode) return;
+        appState.mode = mode;
+        const isRead = mode === 'read';
+
+        dom.btnModeRead.classList.toggle('active', isRead);
+        dom.btnModeRead.setAttribute('aria-selected', String(isRead));
+        dom.btnModePractice.classList.toggle('active', !isRead);
+        dom.btnModePractice.setAttribute('aria-selected', String(!isRead));
+
+        renderSidebar();
+        if (isRead) {
+          renderReadView();
+        } else {
+          renderPracticeView();
+        }
+        renderFooter();
+      }
+
+      function renderAll() {
+        renderPassageTabs();
+        renderSidebar();
+        if (appState.mode === 'read') {
+          renderReadView();
+        } else {
+          renderPracticeView();
+        }
+        renderFooter();
+      }
+
+      /* ---------- SỰ KIỆN ĐIỀU HƯỚNG & THANH KÉO RESIZER ---------- */
+      dom.passageTabs.addEventListener('click', e => {
+        const btn = e.target.closest('.passage-tab-btn');
+        if (!btn) return;
+        switchPassage(Number(btn.dataset.passageId));
+      });
+
+      dom.btnModeRead.addEventListener('click', () => switchMode('read'));
+      dom.btnModePractice.addEventListener('click', () => switchMode('practice'));
+
+      dom.guideToggle.addEventListener('click', () => {
+        const isOpen = dom.guideBox.classList.toggle('is-open');
+        dom.guideToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Thanh kéo điều chỉnh độ rộng 2 cột (tỷ lệ mặc định 30% - 70%)
+      (function initResizer() {
+        let isDragging = false;
+
+        dom.resizer.addEventListener('mousedown', e => {
+          if (window.innerWidth <= 900) return;
+          isDragging = true;
+          dom.resizer.classList.add('is-dragging');
+          document.body.style.userSelect = 'none';
+          document.body.style.cursor = 'col-resize';
+          e.preventDefault();
+        });
+
+        document.addEventListener('mousemove', e => {
+          if (!isDragging) return;
+          const minW = 280;
+          const maxW = Math.min(540, window.innerWidth * 0.48);
+          const newW = Math.max(minW, Math.min(maxW, e.clientX));
+          dom.sidebar.style.width = `${newW}px`;
+        });
+
+        document.addEventListener('mouseup', () => {
+          if (!isDragging) return;
+          isDragging = false;
+          dom.resizer.classList.remove('is-dragging');
+          document.body.style.userSelect = '';
+          document.body.style.cursor = '';
+        });
+      })();
+
+      /* ---------- KHỞI TẠO ---------- */
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
